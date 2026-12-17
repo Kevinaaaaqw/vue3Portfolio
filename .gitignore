@@ -1,0 +1,8 @@
+# .NET 編譯產物與 Visual Studio 本機設定，各自的電腦重建即可，不需進版控
+bin/
+obj/
+.vs/
+*.user
+
+# Vite 啟動時產生的暫存設定檔
+*.timestamp-*.mjs
