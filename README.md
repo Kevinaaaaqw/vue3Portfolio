@@ -2,10 +2,25 @@
 
 | 資料夾 / 檔案 | 內容 |
 |---|---|
-| `myfrontvite/` | 前端（Vue 3 + Vite + Element Plus + Pinia + UnoCSS）：履歷網站（首頁、工作經歷、作品集），以及論壇、待辦清單、電影搜尋等作品頁。build 產物放在另一個 repo `Kevinaaaaqw.github.io`（GitHub Pages） |
+| `myfrontvite/` | 前端（Vue 3 + Vite + Element Plus + Pinia + UnoCSS）：履歷網站（首頁、工作經歷、作品集），以及論壇、待辦清單、電影搜尋等作品頁 |
 | `myback/` | 後端（ASP.NET Core 8 Web API + EF Core + SQL Server），目前只有待辦清單 API |
 | `forum.json` | 論壇 API 的設定檔（port 3001、前綴 `myback`），欄位格式與 Mockoon 相同 |
 | `vue3PortfolioSQL`、`dataBase.bacpac` | SQL Server 資料庫備份 / 匯出 |
+
+## 部署
+
+前端部署在 Cloudflare Pages：https://portfolio-3cy.pages.dev/ （連接本 repo 的 `main` 分支）。
+
+| Cloudflare Pages 設定 | 值 |
+|---|---|
+| 根目錄 | `myfrontvite` |
+| 建置命令 | `npm run build` |
+| 輸出目錄 | `dist` |
+| 環境變數 | `NODE_VERSION=22`、`CYPRESS_INSTALL_BINARY=0` |
+
+論壇（`/forum`）與舊版待辦清單（`/toDoList`）需要 `forum.json` 假資料伺服器 / `myback` 後端，Cloudflare 上沒有這兩者，頁面沒有資料。
+
+舊站 `Kevinaaaaqw.github.io` 已於 2026-12-17 停止發布（GitHub Pages unpublished）。
 
 ## 後端資料庫連線字串
 
