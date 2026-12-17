@@ -1,7 +1,7 @@
 # TODO / 已知問題
 
 ## 已知問題
-- **舊資料庫帳密仍在 git 歷史**：2026-12-17 已從 `myback/myback/appsettings.json` 移除兩組連線字串（`default`、已註解的 `ndmc`），但決定不改寫歷史，舊帳密在公開 repo 的歷史中仍查得到。需確認這兩組密碼沒有在其他地方重複使用；`ndmc`（內網 172.x.x.x）是誰的伺服器尚未確認。
+- **舊資料庫帳密仍在 git 歷史**：2026-12-17 已從 `myback/myback/appsettings.json` 移除兩組連線字串（`default`、已註解的 `ndmc`），但決定不改寫歷史，舊帳密在公開 repo 的歷史中仍查得到。2026-12-17 使用者確認這兩組密碼沒有在其他地方使用；`default` 連的是已幾乎不用的舊電腦本機資料庫。`ndmc`（內網 172.x.x.x）是誰的伺服器仍未確認。
 - **資料庫備份檔公開**：`vue3PortfolioSQL`、`dataBase.bacpac` 仍在版控中。bacpac 內含 `to_do_list`、`quadrants` 兩張表（2024-03-22 匯出）；`vue3PortfolioSQL` 內容未看過。
 - **OMDb API key 寫死在前端**：`myfrontvite/src/api/project3Movie/movie/index.ts`。
 - **`axios` 未列在 `package.json`**：程式直接 `import axios`，目前靠 `start-server-and-test` → `wait-on` 間接安裝（`npm ls axios` 確認）。
