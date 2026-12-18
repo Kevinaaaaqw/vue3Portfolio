@@ -19,25 +19,19 @@ import Menu from "@/components/menu.vue";
             </div>
         </template>
         <MenuItem>
-        <router-link :to="{ name: 'homePortfolioSelf' }">
+        <router-link class="py-1 border-0 border-b-2 border-solid border-transparent" active-class="!border-base text-base" :to="{ name: 'homePortfolioSelf' }">
             首頁
         </router-link>
         </MenuItem>
         <MenuItem>
-        <router-link :to="{ name: 'homePortfolioWorkExperience' }">
+        <router-link class="py-1 border-0 border-b-2 border-solid border-transparent" active-class="!border-base text-base" :to="{ name: 'homePortfolioWorkExperience' }">
             工作經歷
         </router-link>
         </MenuItem>
         <MenuItem>
-        <router-link :to="{ name: 'homeProjects' }">
+        <router-link class="py-1 border-0 border-b-2 border-solid border-transparent" active-class="!border-base text-base" :to="{ name: 'homeProjects' }">
             作品集
         </router-link>
         </MenuItem>
-        <!-- <MenuItem>
-        <router-link to="/AboutMe">
-            個人介紹
-        </router-link> 
-        </MenuItem> -->
-
     </Menu>
 </template>
