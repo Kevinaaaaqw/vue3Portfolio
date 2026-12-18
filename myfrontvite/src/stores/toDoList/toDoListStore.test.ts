@@ -18,6 +18,7 @@ const createTask = (title: string, data: Partial<postIt> = {}): postIt => ({
 
 const setup = (...tasks: postIt[]) => {
   const store = toDoListStore()
+  store.toDoList = []
   tasks.forEach((task) => store.addTodolist(task))
   return { store, titles: () => store.toDoList.map((task) => task.title) }
 }

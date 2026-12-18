@@ -17,6 +17,7 @@ const setup = async (title: string) => {
 describe('AddPostIt', () => {
   beforeEach(() => {
     setActivePinia(createPinia())
+    toDoListStore().toDoList = []
   })
 
   it('儲存後加入清單，並清空、收合表單', async () => {

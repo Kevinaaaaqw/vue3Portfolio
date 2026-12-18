@@ -1,10 +1,11 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import { type postIt } from '@/components/toDolist/types/type'
+import { createSampleTasks } from './sampleTasks'
 
 
 export const toDoListStore = defineStore('toDoList', () => {
-    const toDoList = ref<postIt[]>([]) //任務清單
+    const toDoList = ref<postIt[]>(createSampleTasks()) //任務清單
 
     //加入任務
     const addTodolist = (mask: postIt) => {
