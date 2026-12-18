@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory, createWebHashHistory } from 'vue-router'
 import NotFoundPage from '@/views/forum/notFoundPage.vue'
+import { reloadOnStaleChunk } from './reloadOnStaleChunk'
 
 // 論壇（/forum）與舊版待辦清單（/toDoList）需要後端，線上沒有資料；UI1 元件展示頁（/Article）沒有入口。2026-12-18 拿掉路由，頁面程式仍保留
 const router = createRouter({
@@ -84,4 +85,7 @@ router.beforeEach((to) => {
 
   // descriptionElement.setAttribute('content', description || defaultDescription)
 })
+
+reloadOnStaleChunk(router)
+
 export default router
