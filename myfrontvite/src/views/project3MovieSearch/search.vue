@@ -1,21 +1,12 @@
 <script setup lang="ts">
-import { } from 'vue-router'
-import { ref, inject, computed, reactive, type Ref, type CSSProperties } from 'vue'
+import { ref, computed, reactive } from 'vue'
 import {
     type FormRules,
     ElForm,
     ElFormItem,
-    ElCol,
-    ElRow,
     ElButton,
-    ElTable,
-    ElTableColumn,
-    ElPagination,
     ElSelect,
-    ElDialog,
     ElOption,
-    ElDescriptions,
-    ElDescriptionsItem,
     ElBacktop,
     ElNotification,
     ElConfigProvider,
@@ -23,7 +14,9 @@ import {
 import { movieApi, type MovieSearchData, type MovieReturnData, type MovieDetails } from '@/api/project3Movie'
 import { useMovieStore } from "@/stores/project3Movie/movieList";
 import zhTw from 'element-plus/es/locale/lang/zh-tw';
-import { translateMovieType } from '@/commonFunction/project3Movie'
+import MovieCard from '@/components/project3Movie/MovieCard.vue'
+import MovieDetailDialog from '@/components/project3Movie/MovieDetailDialog.vue'
+import PageBar from '@/components/project3Movie/PageBar.vue'
 
 const { movieSearch } = movieApi
 const loading = ref(false)
@@ -43,7 +36,6 @@ const beforeSendSearch_API_Data = ref<MovieSearchData>({
     page: 1
 })
 const returnMovieData = ref<MovieReturnData>({ Search: [], totalResults: '0', Response: '' })
-const moviesPageCount = computed(() => { return Math.ceil(parseInt(returnMovieData.value.totalResults ?? 0) / 10) })
 const searchMovieAPI = async () => {
     loading.value = true
     try {
@@ -63,6 +55,11 @@ const searchMovieAPI = async () => {
     }
 }
 
+const goToPage = (page: number) => {
+    beforeSendSearch_API_Data.value.page = page
+    searchMovieAPI()
+}
+
 const getMovieDetail = (data: MovieDetails) => {
     movieDetails.value = { ...data }
 }
@@ -76,10 +73,11 @@ const movieDetails = ref<MovieDetails>({
     Poster: '',
 })
 
-const { addMovie } = useMovieStore()
+const movieStore = useMovieStore()
+const collectedIds = computed(() => new Set(movieStore.movieCollection.map((movie) => movie.imdbID)))
 
 const handleAddMovie = (movie: MovieDetails) => {
-    const result = addMovie(movie)
+    const result = movieStore.addMovie(movie)
     const notificationConfig = {
         duration: 5000,
         position: 'bottom-right' as const,
@@ -126,148 +124,63 @@ const validateAndSearch = () => {
         }
     });
 };
-
-//CSS回傳
-const headerCellStyle = (): CSSProperties => {
-    return {
-        backgroundColor: '#F5F7FA',
-        color: '#909399'
-    }
-}
-
-const cellStyle = (): CSSProperties => {
-    return {
-        color: '#303133',
-        textAlign: 'center'
-    }
-}
 </script>
 <template>
-    <div class="container mb-50px">
+    <div class="container pt-5 pb-50px line-height-normal [--el-color-primary:#002366] [--el-color-primary-light-3:#4777a6]">
         <el-config-provider :locale="zhTw">
-            <el-form v-loading="loading" @submit.prevent ref="searchMovieRef" :model="searchMovieData"
-                label-position="right" label-width="auto" class="flex w-100%" :rules="rules">
-                <el-row class="w-full">
-                    <el-col class="p-2" :xs="24" :sm="12" :md="8" :lg="8" :xl="8">
-                        <el-form-item class="flex text-center flex-items-center mb-5 pe-3" label="電影名稱：" prop="title">
-                            <el-input v-model="searchMovieData.title" @keydown.enter="validateAndSearch" />
-                        </el-form-item>
-                    </el-col>
-                    <el-col class="p-2" :xs="24" :sm="6" :md="8" :lg="8" :xl="8">
-                        <el-form-item class="flex text-center flex-items-center mb-5 pe-3" label="類型：" prop="type">
-                            <el-select v-model="searchMovieData.type" clearable>
-                                <el-option :value="'movie'" :label="'電影'" />
-                                <el-option :value="'series'" :label="'連續劇'" />
-                                <el-option :value="'episode'" :label="'劇集'" />
-                            </el-select>
-                        </el-form-item>
-                    </el-col>
-                    <el-col class="p-2" :xs="24" :sm="6" :md="8" :lg="8" :xl="8">
-                        <el-form-item class="flex text-center flex-items-center mb-5 pe-3" label="發行年份：" prop="y">
-                            <el-input v-model="searchMovieData.y" @keydown.enter="validateAndSearch" />
-                        </el-form-item>
-                    </el-col>
-                    <el-col class="p-2" :span="6">
-                        <el-button type="primary" @click="() => {
-                            validateAndSearch()
-                        }
-                            ">
-                            搜尋電影
-                        </el-button>
-                    </el-col>
-                </el-row>
+            <el-form @submit.prevent ref="searchMovieRef" :model="searchMovieData" :rules="rules"
+                class="grid grid-cols-2 md-grid-cols-[1fr_150px_150px_auto] gap-x-3">
+                <el-form-item class="max-md-col-span-2" prop="title">
+                    <el-input v-model="searchMovieData.title" size="large" aria-label="電影名稱" placeholder="英文片名，例如 Toy Story"
+                        @keydown.enter="validateAndSearch" />
+                </el-form-item>
+                <el-form-item prop="type">
+                    <!-- 不移到 body，才吃得到這一頁的主色 -->
+                    <el-select v-model="searchMovieData.type" size="large" aria-label="類型" placeholder="全部類型" clearable
+                        :teleported="false">
+                        <el-option :value="'movie'" :label="'電影'" />
+                        <el-option :value="'series'" :label="'連續劇'" />
+                        <el-option :value="'episode'" :label="'劇集'" />
+                    </el-select>
+                </el-form-item>
+                <el-form-item prop="y">
+                    <el-input v-model="searchMovieData.y" size="large" aria-label="發行年份" placeholder="發行年份"
+                        @keydown.enter="validateAndSearch" />
+                </el-form-item>
+                <el-button class="max-md-col-span-2 max-md-mb-4" type="primary" size="large" :loading="loading"
+                    @click="validateAndSearch">
+                    搜尋電影
+                </el-button>
             </el-form>
-            <el-table v-loading="loading" :header-cell-style="headerCellStyle" :cell-style="cellStyle" empty-text="查無資料"
-                border class="mb-4 mt-3" :data="returnMovieData.Search ?? []">
-                <el-table-column align="center" prop="Year" label="發行年份" />
-                <el-table-column align="center" prop="Title" label="電影名稱" />
-                <el-table-column align="center" prop="Type" width="100px" label="類型">
-                    <template #default="scope">
-                        {{ translateMovieType(scope.row.Type) }}
-                    </template>
-                </el-table-column>
-                <el-table-column align="center" min-width="100px" label="圖片">
-                    <template #default="scope">
-                        <img class="w-full object-contain max-h-200px" v-if="scope.row.Poster != 'N/A'"
-                            :src="scope.row.Poster" alt="電影圖片">
-                    </template>
-                </el-table-column>
-                <el-table-column align="center" min-width="120px" fixed="right" prop="" label="操作">
-                    <template #default="scope">
-                        <div class="p-1 box-border w-full flex gap-2 flex-wrap justify-center items-center">
-                            <div>
-                                <el-button type="warning" @click="() => {
-                                    handleAddMovie(scope.row)
-                                }
-                                    ">加入收藏</el-button>
-                            </div>
-                            <div>
-                                <el-button type="success" @click="() => {
-                                    getMovieDetail(scope.row)
-                                    showMovieDetailDialog = true
-                                }
-                                    ">查看</el-button>
-                            </div>
-                        </div>
-                    </template>
-                </el-table-column>
-            </el-table>
-            <!-- 頁簽 -->
-            <div v-loading="loading" class="w-full flex flex-justify-center mt-2">
-                <el-pagination class="max-md-hidden" background v-model:current-page="beforeSendSearch_API_Data.page"
-                    :page-size="10" :total="parseInt(returnMovieData.totalResults ?? 0)" :pager-count="7"
-                    :page-count="moviesPageCount" layout="prev, pager, next, jumper, total" @current-change="(nowPageNumber) => {
-                        beforeSendSearch_API_Data.page = nowPageNumber;
-                        searchMovieAPI();
-                    }" />
-                <el-pagination size="small" class="md-hidden" v-model:current-page="beforeSendSearch_API_Data.page"
-                    :page-size="10" :total="parseInt(returnMovieData.totalResults ?? 0)" :pager-count="5"
-                    :page-count="moviesPageCount" layout="prev, pager, next, jumper" @current-change="(nowPageNumber) => {
-                        beforeSendSearch_API_Data.page = nowPageNumber;
-                        searchMovieAPI();
-                    }" />
+            <!-- 清單比螢幕高，轉圈放在中間會落在畫面外 -->
+            <div v-loading="loading" class="min-h-200px [&_.el-loading-spinner]:!top-150px">
+                <template v-if="returnMovieData.Search?.length">
+                    <PageBar :page="beforeSendSearch_API_Data.page ?? 1" :total="Number(returnMovieData.totalResults)"
+                        :page-size="10" @update:page="goToPage">
+                        <span>找到 {{ returnMovieData.totalResults }} 筆結果</span>
+                    </PageBar>
+                    <div class="grid grid-cols-2 sm-grid-cols-3 md-grid-cols-4 lg-grid-cols-5 gap-3 md-gap-5">
+                        <MovieCard v-for="movie in returnMovieData.Search" :key="movie.imdbID"
+                            :movie="movie" @view="() => {
+                                getMovieDetail(movie)
+                                showMovieDetailDialog = true
+                            }">
+                            <template #action>
+                                <button type="button" class="w-40px h-40px p-0 rounded-full border-none cursor-pointer text-lg shadow-md"
+                                    :class="collectedIds.has(movie.imdbID) ? 'bg-base text-white' : 'bg-white text-base'"
+                                    :aria-label="`${collectedIds.has(movie.imdbID) ? '已收藏' : '加入收藏'} ${movie.Title}`"
+                                    :title="collectedIds.has(movie.imdbID) ? '已收藏' : '加入收藏'" @click="handleAddMovie(movie)">
+                                    <i :class="collectedIds.has(movie.imdbID) ? 'fa-solid fa-check' : 'fa-regular fa-heart'"></i>
+                                </button>
+                            </template>
+                        </MovieCard>
+                    </div>
+                </template>
+                <div v-else-if="!loading" class="py-60px text-center text-deep_slate_green">
+                    {{ returnMovieData.Response ? '查無資料' : '輸入英文片名開始搜尋' }}
+                </div>
             </div>
-            <el-dialog fullscreen v-model="showMovieDetailDialog">
-                <template #header>
-                    <h3 class="text-4xl">
-                        詳細資料
-                    </h3>
-                </template>
-                <el-row class="w-full flex-wrap-reverse">
-                    <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12">
-                        <div class="w-full max-sm-mt-10">
-                            <el-descriptions :column="1">
-                                <el-descriptions-item label="電影名稱：" label-class-name="md-text-2xl"
-                                    class-name="md-text-2xl">{{
-                                        movieDetails.Title }}</el-descriptions-item>
-                                <el-descriptions-item label="發行年份：" label-class-name="md-text-2xl"
-                                    class-name="md-text-2xl">{{
-                                        movieDetails.Year }}</el-descriptions-item>
-                                <el-descriptions-item label="類型：" label-class-name="md-text-2xl"
-                                    class-name="md-text-2xl">{{
-                                        translateMovieType(movieDetails.Type) }}</el-descriptions-item>
-                                <el-descriptions-item label="imdbID：" label-class-name="md-text-2xl"
-                                    class-name="md-text-2xl">{{
-                                        movieDetails.imdbID }}</el-descriptions-item>
-                            </el-descriptions>
-                        </div>
-                    </el-col>
-                    <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12">
-                        <div class="w-full flex justify-center">
-                            <img class="w-full object-contain max-w500px" v-if="movieDetails.Poster != 'N/A'"
-                                :src="movieDetails.Poster" alt="電影圖片">
-                        </div>
-                    </el-col>
-                </el-row>
-                <template #footer>
-                    <el-button type="" @click="() => {
-                        showMovieDetailDialog = false
-                    }
-                        ">
-                        離開
-                    </el-button>
-                </template>
-            </el-dialog>
+            <MovieDetailDialog v-model="showMovieDetailDialog" :movie="movieDetails" />
             <el-backtop class="bg-bg-1 max-md-hidden" :right="50" :bottom="50" />
         </el-config-provider>
     </div>

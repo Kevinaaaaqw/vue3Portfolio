@@ -46,7 +46,8 @@ const routerCheck = (pathName: string) => {
 
   <!-- 作品 ==> 電影清單  -->
   <Project3MovieMenu v-if="routerCheck('project3')" />
-  <div class="w-full flex justify-center box-border min-h-100vh" v-if="routerCheck('project3')">
+  <!-- 60px 是上方選單的高度 -->
+  <div class="bg-beige_mist w-full flex justify-center box-border min-h-[calc(100dvh-60px)]" v-if="routerCheck('project3')">
     <RouterView />
   </div>
 

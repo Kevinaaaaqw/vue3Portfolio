@@ -8,9 +8,9 @@
 - **UI1 元件展示頁已拿掉路由，程式仍保留**：2026-12-18 從 `myfrontvite/src/router/index.ts` 移除 `/Article/:page`（網站上未找到入口），`views/Article.vue` 沒刪。
 - **新增內部路由時，名稱要含 `home`、`toDoList` 或 `project3`**：`App.vue` 依路由名稱決定版面，都不含就整頁空白（404 頁與 `/Article` 曾因此空白）。
 - **後端需要 .NET 8 runtime**：`myback` 是 net8.0；2026-12-17 這台電腦只有 .NET 10 runtime，以 `DOTNET_ROLL_FORWARD=Major` 才能啟動。
-- **前端單元測試涵蓋範圍**：在 `myfrontvite` 跑 `npx vitest run`。有測試的是舊分頁重整、舊網址轉址、電影搜尋與收藏、待辦清單（store、範例任務、新增、編輯、編輯中文字保留、刪除、三頁共用的拖曳清單、附件、數量、上傳時間）。履歷頁（`views/portfolioSelf/`）是固定文字、沒有判斷邏輯，決定不寫測試；待辦的 `CheckBox`、`PostItButton`、`MenuList`、`LanguageSelect`沒有單獨測試，手指長按拖曳只用模擬事件測過。Cypress 只有範本 `cypress/e2e/example.cy.ts`。
+- **前端單元測試涵蓋範圍**：在 `myfrontvite` 跑 `npx vitest run`。有測試的是舊分頁重整、舊網址轉址、電影搜尋與收藏（含海報卡片、頁碼列）、待辦清單（store、範例任務、新增、編輯、編輯中文字保留、刪除、三頁共用的拖曳清單、附件、數量、上傳時間）。履歷頁（`views/portfolioSelf/`）是固定文字、沒有判斷邏輯，決定不寫測試；待辦的 `CheckBox`、`PostItButton`、`MenuList`、`LanguageSelect`沒有單獨測試，手指長按拖曳只用模擬事件測過。Cypress 只有範本 `cypress/e2e/example.cy.ts`。
 - **部署後舊分頁換頁會自動重整一次**：程式有改動的部署會換掉 JS 檔名，部署前就開著的分頁會要到不存在的舊檔；2026-12-18 加上 `myfrontvite/src/router/reloadOnStaleChunk.ts` 處理。重整會清掉頁面上未保存的輸入；若重整後檔案仍載入失敗，該頁會是空白，60 秒內不再重試。
 - **舊網址（`/#/projects` 格式）會自動轉到新網址**：2026-12-18 拿掉網址的 `#`，由 `myfrontvite/src/router/legacyHashPath.ts` 轉址；已經給出去的舊連結靠它才能開到正確頁面，不要移除。
 
 ## 畫面待調整（2026-12-18 檢查線上版後列出）
-- **電影作品的預覽圖是空表格**：`myfrontvite/src/components/icons/omdbDemo.png`，建議換成有搜尋結果的截圖，比例用 16:10（卡片會裁成這個比例，現在的圖左右被切掉一點）。
+- **電影作品的預覽圖是空表格**：`myfrontvite/src/components/icons/omdbDemo.png`，電影搜尋已於 2026-12-18 改成海報卡片，要換成新版有搜尋結果的截圖，比例用 16:10（卡片會裁成這個比例，現在的圖左右被切掉一點）。

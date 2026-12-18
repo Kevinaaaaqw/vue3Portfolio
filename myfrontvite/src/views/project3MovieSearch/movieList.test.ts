@@ -2,6 +2,7 @@ import { flushPromises, mount } from '@vue/test-utils'
 import ElementPlus, { ElNotification } from 'element-plus'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import MovieCard from '@/components/project3Movie/MovieCard.vue'
 import { useMovieStore } from '@/stores/project3Movie/movieList'
 import MovieList from './movieList.vue'
 
@@ -19,11 +20,11 @@ const setup = async (count: number) => {
   }
   const wrapper = mount(MovieList, { global: { plugins: [ElementPlus, pinia] } })
   await flushPromises()
-  const click = async (text: string, selector = 'button') => {
-    await wrapper.findAll(selector).find((node) => node.text() === text)!.trigger('click')
+  const click = async (text: string) => {
+    await wrapper.findAll('button').find((node) => node.text() === text || node.attributes('aria-label')?.split(' ')[0] === text)!.trigger('click')
     await flushPromises()
   }
-  const rows = () => wrapper.findAll('tbody tr').map((row) => row.findAll('td')[1].text())
+  const rows = () => wrapper.findAllComponents(MovieCard).map((card) => card.find('h2').text())
   return { wrapper, store, click, rows }
 }
 
@@ -41,8 +42,16 @@ describe('電影收藏頁', () => {
   it('每頁顯示 10 筆，換頁後顯示其餘的', async () => {
     const { rows, click } = await setup(11)
     expect(rows()).toHaveLength(10)
-    await click('2', '.el-pager .number')
+    await click('下一頁')
     expect(rows()).toEqual(['movie-11'])
+  })
+
+  it('改成每頁 50 部時全部顯示，並回到存在的頁碼', async () => {
+    const { wrapper, rows, click } = await setup(11)
+    await click('下一頁')
+    await wrapper.find('[aria-label="每頁筆數"]').setValue(50)
+    await flushPromises()
+    expect(rows()).toHaveLength(11)
   })
 
   it('查看會顯示該電影的詳細資料', async () => {
@@ -73,7 +82,7 @@ describe('電影收藏頁', () => {
 
   it('刪掉最後一頁唯一的一筆後，回到前一頁', async () => {
     const { click, rows } = await setup(11)
-    await click('2', '.el-pager .number')
+    await click('下一頁')
     await click('刪除收藏')
     await click('確定')
     expect(rows()).toHaveLength(10)
