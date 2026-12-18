@@ -12,6 +12,5 @@
 - **部署後舊分頁換頁會自動重整一次**：程式有改動的部署會換掉 JS 檔名，部署前就開著的分頁會要到不存在的舊檔；2026-12-18 加上 `myfrontvite/src/router/reloadOnStaleChunk.ts` 處理。重整會清掉頁面上未保存的輸入；若重整後檔案仍載入失敗，該頁會是空白，60 秒內不再重試。
 
 ## 畫面待調整（2026-12-18 檢查線上版後列出）
-- **作品集卡片**（`myfrontvite/src/views/portfolioSelf/projects.vue`）：電腦版沒有顯示「前往網站」；手機版作品圖在卡片最下面。
 - **電影作品的預覽圖是空表格**：`myfrontvite/src/components/icons/omdbDemo.png`，建議換成有搜尋結果的截圖。
 - **滑鼠移過時仍是淺藍字**：首頁「工作經歷」按鈕、工作經歷頁的證照與技能項目使用 `hover:text-blue`，同色在淺底上的對比約 2.2。
