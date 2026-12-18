@@ -1,13 +1,8 @@
 import { createRouter, createWebHistory, createWebHashHistory } from 'vue-router'
-import ToDoList from '@/views/toDoList.vue'
-import Forum from '@/views/forum/forum.vue'
-import ForumArticle from '@/views/forum/article.vue'
 import Article from '@/views/Article.vue'
-import Login from '@/views/forum/loginPage.vue'
 import NotFoundPage from '@/views/forum/notFoundPage.vue'
-import Home from '@/views/forum/home.vue'
 
-// 已占用 name toDoList
+// 論壇（/forum）與舊版待辦清單（/toDoList）需要後端，線上沒有資料，2026-12-18 拿掉路由；頁面程式仍保留
 const router = createRouter({
   history: createWebHashHistory(import.meta.env.BASE_URL),
   routes: [
@@ -35,11 +30,6 @@ const router = createRouter({
       component: () => import('../views/portfolioSelf/projects.vue')
     },
     {
-      path: '/toDoList',
-      name: 'toDoList',
-      component: () => import('../views/toDoList.vue')
-    },
-    {
       path: '/Article/:page',
       name: 'Article',
       component: Article,
@@ -57,27 +47,6 @@ const router = createRouter({
           title: route.params.title
         }
       }
-    },
-    //論壇頁面
-    {
-      path: '/forum',
-      name: 'home',
-      component: Home
-    },
-    {
-      path: '/forum/list',
-      name: 'forum',
-      component: Forum
-    },
-    {
-      path: '/forum/article',
-      name: 'article',
-      component: ForumArticle
-    },
-    {
-      path: '/forum/login',
-      name: 'login',
-      component: Login
     },
     {
       // path: "*",
