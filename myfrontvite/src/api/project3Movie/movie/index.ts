@@ -26,7 +26,7 @@ export const movie = (domainName: string, appPoolName: string) => {
         const type = data.type ? `&type=${data.type}` : ''
         const page = data.page ? `&page=${data.page}` : ''
         const y = data.y ? `&y=${data.y}` : ''
-        const url = domainName + appPoolName + `/?s=${data.title}&apikey=a9ad8207${page}${type}${y}`
+        const url = domainName + appPoolName + `/?s=${encodeURIComponent(data.title)}&apikey=a9ad8207${page}${type}${y}`
         return await axios.get(url)
     }
 

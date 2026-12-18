@@ -46,10 +46,21 @@ const returnMovieData = ref<MovieReturnData>({ Search: [], totalResults: '0', Re
 const moviesPageCount = computed(() => { return Math.ceil(parseInt(returnMovieData.value.totalResults ?? 0) / 10) })
 const searchMovieAPI = async () => {
     loading.value = true
-    await movieSearch({ ...beforeSendSearch_API_Data.value }).then(async (res) => {
+    try {
+        const res = await movieSearch({ ...beforeSendSearch_API_Data.value })
         returnMovieData.value = res.data as MovieReturnData
-    })
-    loading.value = false
+    } catch (error) {
+        console.error(error)
+        ElNotification({
+            title: '錯誤',
+            message: '搜尋失敗，請稍後再試',
+            type: 'error',
+            duration: 5000,
+            position: 'bottom-right',
+        });
+    } finally {
+        loading.value = false
+    }
 }
 
 const getMovieDetail = (data: MovieDetails) => {
