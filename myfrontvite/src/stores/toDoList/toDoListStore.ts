@@ -7,9 +7,17 @@ import { createSampleTasks } from './sampleTasks'
 export const toDoListStore = defineStore('toDoList', () => {
     const toDoList = ref<postIt[]>(createSampleTasks()) //任務清單
 
+    const nextId = () => Math.max(0, ...toDoList.value.map((item) => item.id ?? 0)) + 1
+
+    //舊版存在 localStorage 的任務沒有 id，補上後畫面才能辨認是哪一個任務
+    const fillMissingIds = () => {
+        let id = nextId()
+        toDoList.value = toDoList.value.map((item) => item.id === undefined ? { ...item, id: id++ } : item)
+    }
+
     //加入任務
     const addTodolist = (mask: postIt) => {
-        toDoList.value.push(mask)
+        toDoList.value.push({ ...mask, id: nextId() })
         sortTodolist()
     }
 
@@ -86,5 +94,5 @@ export const toDoListStore = defineStore('toDoList', () => {
     //
     //任務順序交換
     //
-    return { toDoList, deleteWindowStatus, addTodolist, sortTodolist, editDataList, deleteDataList, reset, closeAll, setDragIndex, changeItems }
-}, { persist: { storage: localStorage } })
+    return { toDoList, deleteWindowStatus, fillMissingIds, addTodolist, sortTodolist, editDataList, deleteDataList, reset, closeAll, setDragIndex, changeItems }
+}, { persist: { storage: localStorage, afterRestore: ({ store }) => store.fillMissingIds() } })

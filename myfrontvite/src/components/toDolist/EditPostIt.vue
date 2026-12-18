@@ -12,7 +12,8 @@ const editData = ref<postIt>({
     ...props.data
 })
 
-watch(props, () => {
+// 只看任務本身：重新排序只會改變 index，不該蓋掉編輯中的內容
+watch(() => props.data, () => {
     editData.value = { ...props.data }
 })
 

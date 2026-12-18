@@ -1,5 +1,7 @@
 import { createPinia, setActivePinia } from 'pinia'
+import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import { beforeEach, describe, expect, it } from 'vitest'
+import { createApp } from 'vue'
 import type { postIt } from '@/components/toDolist/types/type'
 import { toDoListStore } from './toDoListStore'
 
@@ -49,8 +51,8 @@ describe('toDoListStore', () => {
   it('編輯只更新指定任務的指定欄位', () => {
     const { store } = setup(createTask('a', { comment: 'keep' }), createTask('b'))
     store.editDataList({ title: 'a2' }, 0)
-    expect(store.toDoList[0]).toEqual(createTask('a2', { comment: 'keep' }))
-    expect(store.toDoList[1]).toEqual(createTask('b'))
+    expect(store.toDoList[0]).toEqual(createTask('a2', { id: 1, comment: 'keep' }))
+    expect(store.toDoList[1]).toEqual(createTask('b', { id: 2 }))
   })
 
   it('刪除只移除指定任務，標題相同的其他任務會留下', () => {
@@ -96,7 +98,7 @@ describe('toDoListStore', () => {
   it('沒有設定拖曳來源就交換時，清單不變', () => {
     const { store } = setup(createTask('a'), createTask('b'))
     store.changeItems('0')
-    expect(store.toDoList).toEqual([createTask('a'), createTask('b')])
+    expect(store.toDoList).toEqual([createTask('a', { id: 1 }), createTask('b', { id: 2 })])
   })
 
   it.each([
@@ -109,7 +111,7 @@ describe('toDoListStore', () => {
     const { store } = setup(createTask('a'), createTask('b'))
     store.setDragIndex(from)
     store.changeItems(to as string)
-    expect(store.toDoList).toEqual([createTask('a'), createTask('b')])
+    expect(store.toDoList).toEqual([createTask('a', { id: 1 }), createTask('b', { id: 2 })])
   })
 
   it('清單是空的時交換，清單仍是空的', () => {
@@ -117,5 +119,39 @@ describe('toDoListStore', () => {
     store.setDragIndex('0')
     store.changeItems('0')
     expect(store.toDoList).toEqual([])
+  })
+
+  it('新增的任務會有不重複的 id', () => {
+    const { store } = setup(createTask('a'), createTask('b'), createTask('c'))
+    store.deleteDataList(store.toDoList[0])
+    store.addTodolist(createTask('d'))
+    const ids = store.toDoList.map((task) => task.id)
+    expect(ids.every((id) => typeof id === 'number')).toBe(true)
+    expect(new Set(ids).size).toBe(3)
+  })
+
+  it.each([
+    ['全部沒有 id', [undefined, undefined], [1, 2]],
+    ['部分沒有 id', [undefined, 5, undefined], [6, 5, 7]],
+    ['全部都有 id', [3, 1], [3, 1]],
+    ['清單是空的', [], []]
+  ])('補 id：%s', (_, before, after) => {
+    const { store } = setup()
+    store.toDoList = before.map((id) => createTask('a', { id, comment: 'keep' }))
+    store.fillMissingIds()
+    expect(store.toDoList).toEqual(after.map((id) => createTask('a', { id, comment: 'keep' })))
+  })
+
+  it('讀取瀏覽器裡沒有 id 的舊資料時自動補上，其他內容不變', () => {
+    const old = [createTask('a', { comment: 'keep' }), createTask('b', { isDone: true })]
+    localStorage.setItem('toDoList', JSON.stringify({ toDoList: old, deleteWindowStatus: false }))
+    const pinia = createPinia().use(piniaPluginPersistedstate)
+    createApp({}).use(pinia)
+    setActivePinia(pinia)
+    expect(toDoListStore().toDoList).toEqual([
+      { ...old[0], id: 1 },
+      { ...old[1], id: 2 }
+    ])
+    localStorage.removeItem('toDoList')
   })
 })

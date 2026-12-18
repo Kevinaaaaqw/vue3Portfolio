@@ -1,6 +1,7 @@
 import type { postIt } from '@/components/toDolist/types/type'
 
-const createTask = (title: string, data: Partial<postIt>): postIt => ({
+const createTask = (id: number, title: string, data: Partial<postIt>): postIt => ({
+    id,
     title,
     isDone: false,
     isImportant: false,
@@ -18,11 +19,11 @@ export const createSampleTasks = (): postIt[] => {
     const deadLine = new Date()
     deadLine.setDate(deadLine.getDate() + 3)
     return [
-        createTask('準備專案簡報', { isImportant: true }),
-        createTask('繳交週報', { deadLineDate: deadLine.toISOString() }),
-        createTask('整理會議紀錄', {
+        createTask(1, '準備專案簡報', { isImportant: true }),
+        createTask(2, '繳交週報', { deadLineDate: deadLine.toISOString() }),
+        createTask(3, '整理會議紀錄', {
             file: { file: new File([], '會議紀錄.pdf'), name: '會議紀錄.pdf', date: new Date() }
         }),
-        createTask('預約健康檢查', { isDone: true })
+        createTask(4, '預約健康檢查', { isDone: true })
     ]
 }

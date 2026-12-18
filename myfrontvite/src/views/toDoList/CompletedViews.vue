@@ -20,11 +20,11 @@ const hiddenCSS = (it: postIt) => {
 <template>
     <div class="w-310px md-w-620px">
         <div class="mt-2 mb-2">
-            <draggable v-model="toDoList" @change="() => {
+            <draggable v-model="toDoList" item-key="id" @change="() => {
                 toDoItems.sortTodolist();
             }">
                 <template #item="{ element, index }">
-                    <EditPostIt :key="index" :class="`${hiddenCSS(element)} mt-3 mb-3`" :data="element"
+                    <EditPostIt :class="`${hiddenCSS(element)} mt-3 mb-3`" :data="element"
                         :index="index" />
                 </template>
             </draggable>

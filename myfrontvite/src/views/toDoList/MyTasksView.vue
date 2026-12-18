@@ -90,7 +90,7 @@ onUnmounted(() => {
       <AddPostIt />
     </div>
     <div class="mt-2 mb-2">
-      <div v-for=" (it, index) in toDoList" :key="index" :id="`${index}EDit`" draggable="true"
+      <div v-for=" (it, index) in toDoList" :key="it.id" :id="`${index}EDit`" draggable="true"
         @dragstart="(d) => { dragStart(d, index, it) }" @dragend="(d) => { dragend(d, it) }"
         @mouseenter="(e) => { changeItems(e, index) }" class="pt-5px pb-5px relative">
         <EditPostIt class="relative tasksShadow" :data="it" :index="index" />

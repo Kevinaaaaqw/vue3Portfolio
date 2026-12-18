@@ -1,4 +1,5 @@
 export interface postIt {
+    id?: number,
     title: string,
     isDone: boolean,
     isImportant: boolean,

@@ -21,15 +21,16 @@ const createTask = (title: string, data: Partial<postIt> = {}): postIt => ({
   ...data
 })
 
-// 與實際頁面一樣以 index 當 key，才測得到重新排序後的影響
+// 與實際頁面一樣以 id 當 key，才測得到重新排序後的影響
 const List = defineComponent({
   setup: () => () =>
-    toDoListStore().toDoList.map((data, index) => h(EditPostIt, { key: index, data, index }))
+    toDoListStore().toDoList.map((data, index) => h(EditPostIt, { key: data.id, data, index }))
 })
 
 const setup = (...tasks: postIt[]) => {
   const store = toDoListStore()
   store.toDoList = tasks
+  store.fillMissingIds()
   const wrapper = mount(List, { global: { stubs: { VueDatePicker: true } } })
   const item = (index: number) => {
     const root = () => wrapper.findAllComponents(EditPostIt)[index]
@@ -59,7 +60,7 @@ describe('EditPostIt', () => {
     await item(0).edit()
     await item(0).type('new')
     await item(0).confirm()
-    expect(store.toDoList).toEqual([createTask('new')])
+    expect(store.toDoList).toEqual([createTask('new', { id: 1 })])
     expect(item(0).isEditing()).toBe(false)
   })
 
@@ -68,7 +69,7 @@ describe('EditPostIt', () => {
     await item(0).edit()
     await item(0).type('new')
     await item(0).cancel()
-    expect(store.toDoList).toEqual([createTask('old')])
+    expect(store.toDoList).toEqual([createTask('old', { id: 1 })])
     expect(item(0).isEditing()).toBe(false)
     await item(0).edit()
     expect(item(0).title()).toBe('old')
@@ -109,7 +110,7 @@ describe('EditPostIt', () => {
     await item(0).edit()
     await item(0).star()
     await item(0).cancel()
-    expect(store.toDoList).toEqual([createTask('old')])
+    expect(store.toDoList).toEqual([createTask('old', { id: 1 })])
   })
 
   it('沒有在編輯時，按星號會立即寫入並排到最前面', async () => {
