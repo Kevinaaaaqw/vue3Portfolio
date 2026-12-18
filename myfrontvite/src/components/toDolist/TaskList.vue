@@ -20,7 +20,7 @@ const canDrop = ({ draggedContext, relatedContext }: any) =>
 <template>
     <!-- 觸控要長按才拖曳，直接滑動才能捲動頁面；容許 5px 的手指晃動，否則很難按住。
          輸入框排除在外，才能在裡面選取文字 -->
-    <draggable v-model="toDoList" item-key="id" ghost-class="drop-placeholder" :move="canDrop"
+    <draggable v-model="toDoList" item-key="id" ghost-class="drop-placeholder" chosen-class="drag-ready" :move="canDrop"
         :disabled="deleteWindowStatus" :delay="300" :delay-on-touch-only="true" :touch-start-threshold="5"
         filter="input, textarea" :prevent-on-filter="false" @change="() => toDoItems.sortTodolist()">
         <template #item="{ element, index }">

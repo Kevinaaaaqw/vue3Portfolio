@@ -82,6 +82,13 @@ watch(() => [editData.value.isEdit], (a, b) => {
     display: block;
 }
 
+/* 長按成功，可以開始拖曳。滑鼠一按下就會有這個 class，限定觸控才不會點一下就閃框 */
+@media (pointer: coarse) {
+    .drag-ready {
+        outline: 3px solid var(--base);
+    }
+}
+
 /* 拖曳中：放開會放在這個位置 */
 .drop-placeholder {
     outline: 2px dashed var(--base) !important;
