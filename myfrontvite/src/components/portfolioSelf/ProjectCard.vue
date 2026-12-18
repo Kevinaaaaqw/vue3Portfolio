@@ -46,16 +46,23 @@ const isOpen = ref(false)
             <button type="button" :aria-expanded="isOpen" @click="isOpen = !isOpen"
                 class="bg-transparent border-none px-0 py-2 text-1rem text-sub_1 cursor-pointer hover:underline">
                 {{ isOpen ? '收合詳細說明' : '展開詳細說明' }}
-                <i class="fa-solid ms-1 text-sm" :class="isOpen ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                <i class="fa-solid fa-chevron-down ms-1 text-sm transition-transform duration-300 motion-reduce:transition-none"
+                    :class="{ 'rotate-180': isOpen }"></i>
             </button>
         </div>
-        <div v-show="isOpen" class="md-col-span-2 mx-6 mb-6 pt-6 border-0 border-t-1 border-solid border-slate_green_pale">
-            <div v-for="detail in details" :key="detail.title" class="[&:not(:last-child)]:mb-6">
-                <div class="font-bold text-lg text-sub_1 mb-3">{{ detail.title }}</div>
-                <div class="grid md-grid-cols-2 gap-x-50px gap-y-4">
-                    <div v-for="item in detail.items" :key="item.name">
-                        <div class="font-bold">{{ item.name }}</div>
-                        <div v-for="line in item.text" :key="line">{{ line }}</div>
+        <!-- 高度 auto 無法做過渡，改用 grid 的 0fr → 1fr；visibility 讓收合時不會被 Tab 鍵或報讀軟體讀到 -->
+        <div class="md-col-span-2 grid transition-[grid-template-rows,opacity,visibility] duration-300 ease-in-out motion-reduce:transition-none"
+            :style="{ gridTemplateRows: isOpen ? '1fr' : '0fr', opacity: isOpen ? 1 : 0, visibility: isOpen ? 'visible' : 'hidden' }">
+            <div class="min-h-0 overflow-hidden">
+                <div class="mx-6 mb-6 pt-6 border-0 border-t-1 border-solid border-slate_green_pale">
+                    <div v-for="detail in details" :key="detail.title" class="[&:not(:last-child)]:mb-6">
+                        <div class="font-bold text-lg text-sub_1 mb-3">{{ detail.title }}</div>
+                        <div class="grid md-grid-cols-2 gap-x-50px gap-y-4">
+                            <div v-for="item in detail.items" :key="item.name">
+                                <div class="font-bold">{{ item.name }}</div>
+                                <div v-for="line in item.text" :key="line">{{ line }}</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
