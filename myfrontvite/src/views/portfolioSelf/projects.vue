@@ -100,7 +100,7 @@ const bakery = {
             </ProjectCard>
             <ProjectCard v-bind="toDoList" :image="toDoListImage" :href="$router.resolve({ name: 'toDoListMyTasks' }).href">
                 依照 <a class="text-sub_1 hover:text-red underline_expand" href="https://hexschool.github.io/THE_F2E_Design/todolist/#artboard0"
-                    target="_blank">設計圖</a> 製作的待辦清單。
+                    target="_blank">設計圖</a> 製作的待辦清單，後續再依作品集的風格調整版面與配色。
             </ProjectCard>
             <ProjectCard v-bind="bakery" :image="bakeryImage" href="/bakery/DoBest.html">
                 資展國際在學期間作品，約 40 小時完成的靜態網頁。
