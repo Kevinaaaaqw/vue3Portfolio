@@ -3,7 +3,7 @@ import ProjectCard from '@/components/portfolioSelf/ProjectCard.vue'
 import WaveBackground from '@/components/portfolioSelf/WaveBackground.vue'
 import bakeryImage from '@/components/icons/backeryDemo.png'
 import gameImage from '@/components/icons/game_logo_sh.png'
-import movieImage from '@/components/icons/omdbDemo.png'
+import movieImage from '@/components/icons/omdbDemo.webp'
 import toDoListImage from '@/components/icons/ToDoListDemo.png'
 
 const game = {
