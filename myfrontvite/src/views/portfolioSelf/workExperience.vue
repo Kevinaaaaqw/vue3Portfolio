@@ -102,14 +102,14 @@ const secondaryActiveNames_2 = ref()
                 <div class="bg-beige_mist w-full flex flex-col p-10 shadow-xl box-border gap-40px">
                     <el-collapse v-model="primaryActiveNames"
                         class="[&_.el-collapse-item\_\_header]:bg-beige_mist [&_.el-collapse-item\_\_header]:text-start  [&_.el-collapse-item\_\_header]:h-fit [&_.el-collapse-item\_\_header]:mb-4 [&_.el-collapse-item\_\_content]:bg-beige_mist">
-                        <el-collapse-item name="1" class="[&>button]:transition-300 hover:[&>button]:text-blue">
+                        <el-collapse-item name="1" class="[&>button]:transition-300 hover:[&>button]:text-sub_1">
                             <template #title>
                                 <div class="text-xl sm-text-3xl font-bold">
                                     相關證照
                                 </div>
                             </template>
                             <el-collapse class="ps-4" v-model="secondaryActiveNames_1" accordion>
-                                <el-collapse-item name="1" class="[&>button]:transition-300 hover:[&>button]:text-blue">
+                                <el-collapse-item name="1" class="[&>button]:transition-300 hover:[&>button]:text-sub_1">
                                     <template #title>
                                         <div class="text-lg sm-text-2xl">ITS Cybersecurity（網路安全）</div>
                                     </template>
@@ -118,7 +118,7 @@ const secondaryActiveNames_2 = ref()
                                             alt="網路安全管理核心能力證照圖">
                                     </div>
                                 </el-collapse-item>
-                                <el-collapse-item name="2" class="[&>button]:transition-300 hover:[&>button]:text-blue">
+                                <el-collapse-item name="2" class="[&>button]:transition-300 hover:[&>button]:text-sub_1">
                                     <template #title>
                                         <div class="text-lg sm-text-2xl">Cisco CCST Cybersecurity</div>
                                     </template>
@@ -129,14 +129,14 @@ const secondaryActiveNames_2 = ref()
 
                             </el-collapse>
                         </el-collapse-item>
-                        <el-collapse-item name="2" class="[&>button]:transition-300 hover:[&>button]:text-blue">
+                        <el-collapse-item name="2" class="[&>button]:transition-300 hover:[&>button]:text-sub_1">
                             <template #title>
                                 <div class="text-xl sm-text-3xl font-bold">
                                     程式語言與技能
                                 </div>
                             </template>
                             <el-collapse class="ps-4" v-model="secondaryActiveNames_2" accordion>
-                                <el-collapse-item name="1" class="[&>button]:transition-300 hover:[&>button]:text-blue">
+                                <el-collapse-item name="1" class="[&>button]:transition-300 hover:[&>button]:text-sub_1">
                                     <template #title>
                                         <div class="text-lg sm-text-xl">React</div>
                                     </template>
@@ -146,7 +146,7 @@ const secondaryActiveNames_2 = ref()
                                         </ul>
                                     </div>
                                 </el-collapse-item>
-                                <el-collapse-item name="2" class="[&>button]:transition-300 hover:[&>button]:text-blue">
+                                <el-collapse-item name="2" class="[&>button]:transition-300 hover:[&>button]:text-sub_1">
                                     <template #title>
                                         <div class="text-lg sm-text-xl">TypeScript</div>
                                     </template>
@@ -156,7 +156,7 @@ const secondaryActiveNames_2 = ref()
                                         </ul>
                                     </div>
                                 </el-collapse-item>
-                                <el-collapse-item name="3" class="[&>button]:transition-300 hover:[&>button]:text-blue">
+                                <el-collapse-item name="3" class="[&>button]:transition-300 hover:[&>button]:text-sub_1">
                                     <template #title>
                                         <div class="text-lg sm-text-xl">Vue 3</div>
                                     </template>
@@ -166,7 +166,7 @@ const secondaryActiveNames_2 = ref()
                                         </ul>
                                     </div>
                                 </el-collapse-item>
-                                <el-collapse-item name="4" class="[&>button]:transition-300 hover:[&>button]:text-blue">
+                                <el-collapse-item name="4" class="[&>button]:transition-300 hover:[&>button]:text-sub_1">
                                     <template #title>
                                         <div class="text-lg sm-text-xl">測試</div>
                                     </template>

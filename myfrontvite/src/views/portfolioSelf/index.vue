@@ -30,7 +30,7 @@ import { ref, inject, computed, watch } from 'vue'
                 <div class="w-full flex gap-4 mb-3 sm-mb-15">
                     <router-link :to="{ name: 'homePortfolioWorkExperience' }">
                         <div
-                            class="btn border-deep_slate_green border-1 border-solid hover:text-blue hover:border-blue">
+                            class="btn border-deep_slate_green border-1 border-solid hover:text-sub_1 hover:border-sub_1">
                             工作經歷
                         </div>
                     </router-link>
