@@ -3,6 +3,7 @@ import ElementPlus, { ElNotification } from 'element-plus'
 import { createPinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { movieApi } from '@/api/project3Movie'
+import LoadMore from '@/components/project3Movie/LoadMore.vue'
 import Search from './search.vue'
 
 vi.mock('@/api/project3Movie', () => ({ movieApi: { movieSearch: vi.fn() } }))
@@ -26,8 +27,28 @@ const search = async (title: string) => {
   return { wrapper, submit, isLoading: () => (wrapper.vm as any).loading }
 }
 
+let isPhone = false
+let changeScreen = () => {}
+const stubScreen = () => {
+  vi.stubGlobal('matchMedia', () => ({
+    get matches() {
+      return isPhone
+    },
+    addEventListener: (_: string, update: () => void) => {
+      changeScreen = update
+    },
+    removeEventListener: () => {}
+  }))
+  vi.stubGlobal('IntersectionObserver', class {
+    observe() {}
+    disconnect() {}
+  })
+}
+
 describe('電影搜尋頁', () => {
   beforeEach(() => {
+    isPhone = false
+    stubScreen()
     vi.clearAllMocks()
     movieSearch.mockReset()
   })
@@ -93,5 +114,85 @@ describe('電影搜尋頁', () => {
   it.each(['', '   '])('片名為空白（「%s」）時不送出搜尋', async (title) => {
     await search(title)
     expect(movieSearch).not.toHaveBeenCalled()
+  })
+
+  describe('手機捲到底自動載入', () => {
+    const page = (ids: number[], totalResults = '25') =>
+      ({ data: { Search: ids.map((id) => ({ ...batman, Title: `m${id}`, imdbID: `${id}` })), totalResults, Response: 'True' } }) as any
+    const setup = async () => {
+      isPhone = true
+      movieSearch.mockResolvedValueOnce(page([1, 2]))
+      const result = await search('batman')
+      const loadMore = async () => {
+        result.wrapper.findComponent(LoadMore).vm.$emit('load')
+        await flushPromises()
+      }
+      return { ...result, loadMore, titles: () => result.wrapper.findAll('h2').map((h) => h.text()) }
+    }
+
+    it('把下一頁接在後面，全部載完後顯示沒有更多了', async () => {
+      const { wrapper, loadMore, titles } = await setup()
+      expect(wrapper.find('[aria-label="頁碼"]').exists()).toBe(false)
+      movieSearch.mockResolvedValueOnce(page([3])).mockResolvedValueOnce(page([4]))
+      await loadMore()
+      expect(movieSearch).toHaveBeenLastCalledWith({ title: 'batman', page: 2 })
+      expect(titles()).toEqual(['m1', 'm2', 'm3'])
+      expect(wrapper.text()).toContain('已顯示 3 / 25 筆')
+
+      await loadMore()
+      expect(wrapper.text()).toContain('沒有更多了')
+      await loadMore()
+      expect(movieSearch).toHaveBeenCalledTimes(3)
+    })
+
+    it('載入失敗時保留已載入的電影，重試會載入同一頁', async () => {
+      const { wrapper, loadMore, titles } = await setup()
+      movieSearch.mockRejectedValueOnce(new Error('Network Error')).mockResolvedValueOnce(page([3]))
+      await loadMore()
+      expect(titles()).toEqual(['m1', 'm2'])
+      await wrapper.findAll('button').find((b) => b.text() === '重試')!.trigger('click')
+      await flushPromises()
+      expect(movieSearch).toHaveBeenLastCalledWith({ title: 'batman', page: 2 })
+      expect(titles()).toEqual(['m1', 'm2', 'm3'])
+    })
+
+    it('下一頁回傳空的結果時視為載入失敗', async () => {
+      const { wrapper, loadMore } = await setup()
+      movieSearch.mockResolvedValueOnce({ data: { Response: 'False' } } as any)
+      await loadMore()
+      expect(wrapper.text()).toContain('載入失敗')
+    })
+
+    it('載入途中重新搜尋，舊的下一頁不會接到新結果後面', async () => {
+      const { submit, loadMore, titles } = await setup()
+      let finish = (_: unknown) => {}
+      movieSearch.mockReturnValueOnce(new Promise((resolve) => { finish = resolve }) as any)
+      await loadMore()
+      movieSearch.mockResolvedValueOnce(page([9]))
+      await submit()
+      finish(page([3]))
+      await flushPromises()
+      expect(titles()).toEqual(['m9'])
+    })
+
+    it('重新搜尋失敗後，接續載入仍用畫面上結果的條件', async () => {
+      const { wrapper, submit, loadMore } = await setup()
+      await wrapper.find('input').setValue('superman')
+      movieSearch.mockRejectedValueOnce(new Error('Network Error')).mockResolvedValueOnce(page([3]))
+      await submit()
+      await loadMore()
+      expect(movieSearch).toHaveBeenLastCalledWith({ title: 'batman', page: 2 })
+    })
+
+    it('載入多頁後畫面變寬，會回到第 1 頁並改用頁碼', async () => {
+      const { wrapper, loadMore, titles } = await setup()
+      movieSearch.mockResolvedValueOnce(page([3])).mockResolvedValueOnce(page([1, 2]))
+      await loadMore()
+      isPhone = false
+      changeScreen()
+      await flushPromises()
+      expect(titles()).toEqual(['m1', 'm2'])
+      expect(wrapper.find('[aria-label="頁碼"]').exists()).toBe(true)
+    })
   })
 })

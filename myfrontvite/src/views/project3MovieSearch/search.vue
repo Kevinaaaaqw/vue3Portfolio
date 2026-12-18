@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, reactive } from 'vue'
+import { ref, computed, reactive, watch } from 'vue'
 import {
     type FormRules,
     ElForm,
@@ -14,6 +14,8 @@ import {
 import { movieApi, type MovieSearchData, type MovieReturnData, type MovieDetails } from '@/api/project3Movie'
 import { useMovieStore } from "@/stores/project3Movie/movieList";
 import zhTw from 'element-plus/es/locale/lang/zh-tw';
+import { useMediaQuery } from '@/commonFunction/screenType/useMediaQuery'
+import LoadMore from '@/components/project3Movie/LoadMore.vue'
 import MovieCard from '@/components/project3Movie/MovieCard.vue'
 import MovieDetailDialog from '@/components/project3Movie/MovieDetailDialog.vue'
 import PageBar from '@/components/project3Movie/PageBar.vue'
@@ -36,11 +38,20 @@ const beforeSendSearch_API_Data = ref<MovieSearchData>({
     page: 1
 })
 const returnMovieData = ref<MovieReturnData>({ Search: [], totalResults: '0', Response: '' })
+const loadMoreState = ref<'idle' | 'loading' | 'error'>('idle')
+//畫面上的結果所用的條件；搜尋失敗時輸入的條件會和結果不同，接續載入要用這一份
+const shownQuery = ref<MovieSearchData>({ title: '', page: 1 })
+//重新搜尋後，還在路上的接續載入就作廢
+let loadMoreId = 0
 const searchMovieAPI = async () => {
     loading.value = true
+    loadMoreId++
+    loadMoreState.value = 'idle'
+    const query = { ...beforeSendSearch_API_Data.value }
     try {
-        const res = await movieSearch({ ...beforeSendSearch_API_Data.value })
+        const res = await movieSearch(query)
         returnMovieData.value = res.data as MovieReturnData
+        shownQuery.value = query
     } catch (error) {
         console.error(error)
         ElNotification({
@@ -59,6 +70,40 @@ const goToPage = (page: number) => {
     beforeSendSearch_API_Data.value.page = page
     searchMovieAPI()
 }
+
+//手機捲到底自動載入；手機橫放時寬度會超過 768px，所以另外看高度
+const isPhone = useMediaQuery('(max-width: 767.9px), (max-height: 500px) and (pointer: coarse)')
+const hasMore = computed(() => (shownQuery.value.page ?? 1) * 10 < Number(returnMovieData.value.totalResults))
+const loadMoreStatus = computed(() => {
+    if (loading.value) return 'loading'
+    return loadMoreState.value === 'idle' && !hasMore.value ? 'done' : loadMoreState.value
+})
+const loadMore = async () => {
+    if (loading.value || loadMoreState.value === 'loading' || !hasMore.value) return
+    loadMoreState.value = 'loading'
+    const id = ++loadMoreId
+    const query = { ...shownQuery.value, page: (shownQuery.value.page ?? 1) + 1 }
+    try {
+        const { Search } = (await movieSearch(query)).data as MovieReturnData
+        if (id !== loadMoreId) return
+        if (!Search?.length) throw new Error('下一頁沒有資料')
+        returnMovieData.value = { ...returnMovieData.value, Search: [...returnMovieData.value.Search, ...Search] }
+        shownQuery.value = query
+        loadMoreState.value = 'idle'
+    } catch (error) {
+        if (id !== loadMoreId) return
+        console.error(error)
+        loadMoreState.value = 'error'
+    }
+}
+const backToTop = () => window.scrollTo(0, 0)
+
+//兩種模式的清單內容不同（累積多頁／只有一頁），切換時回到第 1 頁
+watch(isPhone, () => {
+    if ((shownQuery.value.page ?? 1) === 1) return
+    beforeSendSearch_API_Data.value = { ...shownQuery.value, page: 1 }
+    searchMovieAPI()
+})
 
 const getMovieDetail = (data: MovieDetails) => {
     movieDetails.value = { ...data }
@@ -155,12 +200,20 @@ const validateAndSearch = () => {
             <!-- 清單比螢幕高，轉圈放在中間會落在畫面外 -->
             <div v-loading="loading" class="min-h-200px [&_.el-loading-spinner]:!top-150px">
                 <template v-if="returnMovieData.Search?.length">
-                    <PageBar :page="beforeSendSearch_API_Data.page ?? 1" :total="Number(returnMovieData.totalResults)"
+                    <div v-if="isPhone"
+                        class="sticky top-0 z-5 h-48px flex items-center justify-between bg-beige_mist text-deep_slate_green">
+                        <span>已顯示 {{ returnMovieData.Search.length }} / {{ returnMovieData.totalResults }} 筆</span>
+                        <button type="button" class="h-40px px-2 border-none bg-transparent text-base text-1rem cursor-pointer"
+                            @click="backToTop">
+                            <i class="fa-solid fa-arrow-up me-1" aria-hidden="true"></i>回到頂端
+                        </button>
+                    </div>
+                    <PageBar v-else :page="beforeSendSearch_API_Data.page ?? 1" :total="Number(returnMovieData.totalResults)"
                         :page-size="10" @update:page="goToPage">
                         <span>找到 {{ returnMovieData.totalResults }} 筆結果</span>
                     </PageBar>
                     <div class="grid grid-cols-2 sm-grid-cols-3 md-grid-cols-4 lg-grid-cols-5 gap-3 md-gap-5">
-                        <MovieCard v-for="movie in returnMovieData.Search" :key="movie.imdbID"
+                        <MovieCard v-for="(movie, index) in returnMovieData.Search" :key="`${movie.imdbID}-${index}`"
                             :movie="movie" @view="() => {
                                 getMovieDetail(movie)
                                 showMovieDetailDialog = true
@@ -175,6 +228,7 @@ const validateAndSearch = () => {
                             </template>
                         </MovieCard>
                     </div>
+                    <LoadMore v-if="isPhone" :status="loadMoreStatus" @load="loadMore" />
                 </template>
                 <div v-else-if="!loading" class="py-60px text-center text-deep_slate_green">
                     {{ returnMovieData.Response ? '查無資料' : '輸入英文片名開始搜尋' }}
