@@ -72,11 +72,13 @@ export const toDoListStore = defineStore('toDoList', () => {
     }
 
     const changeItems = (index: string) => {
-        if (dragIndex.value && isNaN(parseInt(dragIndex.value))) return 0
-        const num = parseInt(dragIndex.value as string)
-        dragItem.value = toDoList.value[parseInt(index)]
-        toDoList.value[parseInt(index)] = toDoList.value[num]
-        toDoList.value[num] = dragItem.value
+        const from = parseInt(dragIndex.value as string)
+        const to = parseInt(index)
+        // 任一邊不存在時交換會把 undefined 寫進清單，並存進 localStorage
+        if (!toDoList.value[from] || !toDoList.value[to]) return 0
+        dragItem.value = toDoList.value[to]
+        toDoList.value[to] = toDoList.value[from]
+        toDoList.value[from] = dragItem.value
         sortTodolist()
     }
 

@@ -91,4 +91,30 @@ describe('toDoListStore', () => {
     store.changeItems('1')
     expect(titles()).toEqual(['a', 'b'])
   })
+
+  it('沒有設定拖曳來源就交換時，清單不變', () => {
+    const { store } = setup(createTask('a'), createTask('b'))
+    store.changeItems('0')
+    expect(store.toDoList).toEqual([createTask('a'), createTask('b')])
+  })
+
+  it.each([
+    ['來源超出範圍', '5', '0'],
+    ['來源是負數', '-1', '0'],
+    ['目標超出範圍', '0', '5'],
+    ['目標不是數字', '0', 'abc'],
+    ['目標是 undefined', '0', undefined]
+  ])('%s時，清單不變', (_, from, to) => {
+    const { store } = setup(createTask('a'), createTask('b'))
+    store.setDragIndex(from)
+    store.changeItems(to as string)
+    expect(store.toDoList).toEqual([createTask('a'), createTask('b')])
+  })
+
+  it('清單是空的時交換，清單仍是空的', () => {
+    const { store } = setup()
+    store.setDragIndex('0')
+    store.changeItems('0')
+    expect(store.toDoList).toEqual([])
+  })
 })
