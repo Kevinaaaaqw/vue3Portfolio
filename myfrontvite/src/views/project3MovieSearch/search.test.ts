@@ -1,9 +1,10 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import ElementPlus, { ElNotification } from 'element-plus'
-import { createPinia } from 'pinia'
+import { createPinia, storeToRefs } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { movieApi } from '@/api/project3Movie'
 import LoadMore from '@/components/project3Movie/LoadMore.vue'
+import { useMovieStore } from '@/stores/project3Movie/movieList'
 import Search from './search.vue'
 
 vi.mock('@/api/project3Movie', () => ({ movieApi: { movieSearch: vi.fn() } }))
@@ -85,14 +86,32 @@ describe('電影搜尋頁', () => {
     expect(wrapper.text()).toContain('查無資料')
   })
 
-  it('加入收藏後按鈕變成已收藏，再按一次會提示已在清單中', async () => {
+  it('加入收藏後再按一次會取消收藏，之後可以再加回來', async () => {
     movieSearch.mockResolvedValue(success)
     const { wrapper } = await search('batman')
+    const { movieCollection } = storeToRefs(useMovieStore())
     await wrapper.find('[aria-label="加入收藏 Batman Begins"]').trigger('click')
-    expect(ElNotification).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'success' }))
+    expect(movieCollection.value).toEqual([batman])
+    expect(ElNotification).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'success', message: '加入清單成功' }))
 
-    await wrapper.find('[aria-label="已收藏 Batman Begins"]').trigger('click')
-    expect(ElNotification).toHaveBeenLastCalledWith(expect.objectContaining({ message: '該項目已在清單中' }))
+    await wrapper.find('[aria-label="取消收藏 Batman Begins"]').trigger('click')
+    expect(movieCollection.value).toEqual([])
+    expect(ElNotification).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'success', message: '已取消收藏' }))
+
+    await wrapper.find('[aria-label="加入收藏 Batman Begins"]').trigger('click')
+    expect(movieCollection.value).toEqual([batman])
+  })
+
+  it('取消收藏只移除按的那一部', async () => {
+    const joker = { ...batman, Title: 'Joker', imdbID: '2' }
+    movieSearch.mockResolvedValue({ data: { ...success.data, Search: [batman, joker], totalResults: '2' } } as any)
+    const { wrapper } = await search('batman')
+    await wrapper.find('[aria-label="加入收藏 Batman Begins"]').trigger('click')
+    await wrapper.find('[aria-label="加入收藏 Joker"]').trigger('click')
+
+    await wrapper.find('[aria-label="取消收藏 Batman Begins"]').trigger('click')
+    expect(useMovieStore().movieCollection).toEqual([joker])
+    expect(wrapper.find('[aria-label="取消收藏 Joker"]').exists()).toBe(true)
   })
 
   it('按下一頁會用相同條件搜尋第 2 頁', async () => {

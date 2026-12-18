@@ -161,6 +161,18 @@ const handleAddMovie = (movie: MovieDetails) => {
 
 }
 
+const toggleCollect = (movie: MovieDetails) => {
+    if (!collectedIds.value.has(movie.imdbID)) return handleAddMovie(movie)
+    movieStore.removeMovie(movie)
+    ElNotification({
+        title: '成功',
+        message: '已取消收藏',
+        type: 'success',
+        duration: 5000,
+        position: 'bottom-right',
+    });
+}
+
 const validateAndSearch = () => {
     searchMovieRef.value.validate((valid: boolean) => {
         if (valid) {
@@ -221,8 +233,8 @@ const validateAndSearch = () => {
                             <template #action>
                                 <button type="button" class="w-40px h-40px p-0 rounded-full border-none cursor-pointer text-lg shadow-md"
                                     :class="collectedIds.has(movie.imdbID) ? 'bg-base text-white' : 'bg-white text-base'"
-                                    :aria-label="`${collectedIds.has(movie.imdbID) ? '已收藏' : '加入收藏'} ${movie.Title}`"
-                                    :title="collectedIds.has(movie.imdbID) ? '已收藏' : '加入收藏'" @click="handleAddMovie(movie)">
+                                    :aria-label="`${collectedIds.has(movie.imdbID) ? '取消收藏' : '加入收藏'} ${movie.Title}`"
+                                    :title="collectedIds.has(movie.imdbID) ? '取消收藏' : '加入收藏'" @click="toggleCollect(movie)">
                                     <i :class="collectedIds.has(movie.imdbID) ? 'fa-solid fa-check' : 'fa-regular fa-heart'"></i>
                                 </button>
                             </template>
