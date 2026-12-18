@@ -2,6 +2,7 @@
 export const english = {
     addTask: 'Add Task',
     ago: 'ago',
+    backToProjects: '← Back to Projects',
     cancel: 'Cancel',
     comment: 'Comment',
     completed: 'Completed',

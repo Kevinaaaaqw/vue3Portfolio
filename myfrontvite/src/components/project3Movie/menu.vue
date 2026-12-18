@@ -25,5 +25,8 @@ onMounted(() => [
         <el-menu-item index="project3List">
             收藏清單
         </el-menu-item>
+        <el-menu-item index="homeProjects">
+            回作品集
+        </el-menu-item>
     </el-menu>
 </template>

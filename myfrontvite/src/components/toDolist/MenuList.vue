@@ -22,7 +22,10 @@ const toPage = (path: string) => {
 
 </script>
 <template>
-    <div class="w-full bg-base_1 h-80px flex justify-center">
+    <div class="w-full bg-base_1 h-80px flex justify-center relative">
+        <RouterLink class="absolute left-2 top-1 z-1 text-sm text-bg-4 hover:underline" :to="{ name: 'homeProjects' }">
+            {{ lang.backToProjects }}
+        </RouterLink>
         <div
             class="max-w-310px md-max-w-620px  w-full flex justify-between h-full children:flex children:relative children:items-center children:h-full children:title hover:children:cursor-pointer ">
             <RouterLink class="flex-grow flex justify-center hover:text-white duration-300"

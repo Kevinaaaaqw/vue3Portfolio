@@ -2,6 +2,7 @@
 export const chinese = {
     addTask: '新增任務',
     ago: '前',
+    backToProjects: '← 回作品集',
     cancel: '取消',
     comment: '說明',
     completed: '已完成',
