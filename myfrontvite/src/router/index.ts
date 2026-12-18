@@ -51,7 +51,8 @@ const router = createRouter({
     {
       // path: "*",
       path: "/:catchAll(.*)",
-      name: "NotFound",
+      // App.vue 依路由名稱是否含 home 決定套用履歷版面，名稱不含 home 會整頁空白
+      name: "homeNotFound",
       component: NotFoundPage,
       meta: {
         requiresAuth: false
