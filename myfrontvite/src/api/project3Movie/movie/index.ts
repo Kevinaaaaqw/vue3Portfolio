@@ -18,7 +18,8 @@ export type MovieDetails = {
 export type MovieReturnData = {
     Search: Array<MovieDetails> | [];
     totalResults: string;
-    Response: string | boolean
+    Response: string | boolean;
+    Error?: string;
 };
 
 export const movie = (domainName: string, appPoolName: string) => {

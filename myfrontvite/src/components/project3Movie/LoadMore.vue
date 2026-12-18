@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { LIMIT_REACHED_TEXT } from '@/commonFunction/project3Movie'
 
-const props = defineProps<{ status: 'idle' | 'loading' | 'error' | 'done' }>()
+const props = defineProps<{ status: 'idle' | 'loading' | 'error' | 'limit' | 'done' }>()
 const emit = defineEmits<{ load: [] }>()
 
 const root = ref<HTMLElement>()
@@ -33,6 +34,7 @@ onBeforeUnmount(() => observer?.disconnect())
             <button type="button" class="h-40px px-4 rounded border-none bg-base text-white text-1rem cursor-pointer"
                 @click="emit('load')">重試</button>
         </template>
+        <template v-else-if="status === 'limit'">{{ LIMIT_REACHED_TEXT }}</template>
         <template v-else-if="status === 'done'">沒有更多了</template>
     </div>
 </template>

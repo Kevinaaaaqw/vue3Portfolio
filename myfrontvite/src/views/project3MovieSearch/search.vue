@@ -14,6 +14,7 @@ import {
 import { movieApi, type MovieSearchData, type MovieReturnData, type MovieDetails } from '@/api/project3Movie'
 import { useMovieStore } from "@/stores/project3Movie/movieList";
 import zhTw from 'element-plus/es/locale/lang/zh-tw';
+import { LIMIT_REACHED_TEXT, omdbErrorType } from '@/commonFunction/project3Movie'
 import { useMediaQuery } from '@/commonFunction/screenType/useMediaQuery'
 import LoadMore from '@/components/project3Movie/LoadMore.vue'
 import MovieCard from '@/components/project3Movie/MovieCard.vue'
@@ -38,7 +39,8 @@ const beforeSendSearch_API_Data = ref<MovieSearchData>({
     page: 1
 })
 const returnMovieData = ref<MovieReturnData>({ Search: [], totalResults: '0', Response: '' })
-const loadMoreState = ref<'idle' | 'loading' | 'error'>('idle')
+const loadMoreState = ref<'idle' | 'loading' | 'error' | 'limit'>('idle')
+const limitReached = ref(false)
 //畫面上的結果所用的條件；搜尋失敗時輸入的條件會和結果不同，接續載入要用這一份
 const shownQuery = ref<MovieSearchData>({ title: '', page: 1 })
 //重新搜尋後，還在路上的接續載入就作廢
@@ -47,12 +49,21 @@ const searchMovieAPI = async () => {
     loading.value = true
     loadMoreId++
     loadMoreState.value = 'idle'
+    limitReached.value = false
     const query = { ...beforeSendSearch_API_Data.value }
     try {
-        const res = await movieSearch(query)
-        returnMovieData.value = res.data as MovieReturnData
+        const data = (await movieSearch(query)).data as MovieReturnData
+        if (omdbErrorType(data) === 'limit') {
+            limitReached.value = true
+            return
+        }
+        returnMovieData.value = data
         shownQuery.value = query
     } catch (error) {
+        if (omdbErrorType(error) === 'limit') {
+            limitReached.value = true
+            return
+        }
         console.error(error)
         ElNotification({
             title: '錯誤',
@@ -84,18 +95,26 @@ const loadMore = async () => {
     const id = ++loadMoreId
     const query = { ...shownQuery.value, page: (shownQuery.value.page ?? 1) + 1 }
     try {
-        const { Search } = (await movieSearch(query)).data as MovieReturnData
+        const data = (await movieSearch(query)).data as MovieReturnData
         if (id !== loadMoreId) return
-        if (!Search?.length) throw new Error('下一頁沒有資料')
-        returnMovieData.value = { ...returnMovieData.value, Search: [...returnMovieData.value.Search, ...Search] }
+        if (!data.Search?.length) throw data.Error ? data : new Error('下一頁沒有資料')
+        returnMovieData.value = { ...returnMovieData.value, Search: [...returnMovieData.value.Search, ...data.Search] }
         shownQuery.value = query
         loadMoreState.value = 'idle'
     } catch (error) {
         if (id !== loadMoreId) return
+        if (omdbErrorType(error) === 'limit') {
+            loadMoreState.value = 'limit'
+            return
+        }
         console.error(error)
         loadMoreState.value = 'error'
     }
 }
+const emptyText = computed(() => {
+    if (!returnMovieData.value.Response) return '輸入英文片名開始搜尋'
+    return omdbErrorType(returnMovieData.value) === 'tooMany' ? '結果太多，請輸入更完整的片名' : '查無資料'
+})
 const backToTop = () => window.scrollTo(0, 0)
 
 //兩種模式的清單內容不同（累積多頁／只有一頁），切換時回到第 1 頁
@@ -211,6 +230,10 @@ const validateAndSearch = () => {
             </el-form>
             <!-- 清單比螢幕高，轉圈放在中間會落在畫面外 -->
             <div v-loading="loading" class="min-h-200px [&_.el-loading-spinner]:!top-150px">
+                <p v-if="limitReached" role="alert"
+                    class="m-0 mb-3 px-4 py-3 rounded bg-white text-deep_slate_green border-0 border-l-4 border-solid border-warning">
+                    {{ LIMIT_REACHED_TEXT }}
+                </p>
                 <template v-if="returnMovieData.Search?.length">
                     <div v-if="isPhone"
                         class="sticky top-0 z-5 h-48px flex items-center justify-between bg-beige_mist text-deep_slate_green">
@@ -242,8 +265,8 @@ const validateAndSearch = () => {
                     </div>
                     <LoadMore v-if="isPhone" :status="loadMoreStatus" @load="loadMore" />
                 </template>
-                <div v-else-if="!loading" class="py-60px text-center text-deep_slate_green">
-                    {{ returnMovieData.Response ? '查無資料' : '輸入英文片名開始搜尋' }}
+                <div v-else-if="!loading && !limitReached" class="py-60px text-center text-deep_slate_green">
+                    {{ emptyText }}
                 </div>
             </div>
             <MovieDetailDialog v-model="showMovieDetailDialog" :movie="movieDetails" />

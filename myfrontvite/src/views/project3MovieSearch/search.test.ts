@@ -17,6 +17,8 @@ const movieSearch = vi.mocked(movieApi.movieSearch)
 const batman = { Title: 'Batman Begins', Year: '2005', imdbID: '1', Type: 'movie', Poster: 'N/A' }
 const success = { data: { Search: [batman], totalResults: '1', Response: 'True' } } as any
 
+const limitError = { response: { status: 401, data: { Response: 'False', Error: 'Request limit reached!' } } }
+
 const search = async (title: string) => {
   const wrapper = mount(Search, { global: { plugins: [ElementPlus, createPinia()] } })
   const submit = async () => {
@@ -84,6 +86,35 @@ describe('電影搜尋頁', () => {
     movieSearch.mockResolvedValue({ data: { Response: 'False', Error: 'Movie not found!' } } as any)
     const { wrapper } = await search('no-such-movie')
     expect(wrapper.text()).toContain('查無資料')
+  })
+
+  it('查詢次數用完時在頁面上說明原因，不跳搜尋失敗的通知，搜尋成功後消失', async () => {
+    movieSearch.mockRejectedValueOnce(limitError)
+    const { wrapper, submit, isLoading } = await search('batman')
+    expect(isLoading()).toBe(false)
+    expect(wrapper.find('[role="alert"]').text()).toContain('查詢次數已用完')
+    expect(wrapper.text()).not.toContain('輸入英文片名開始搜尋')
+    expect(ElNotification).not.toHaveBeenCalled()
+
+    movieSearch.mockResolvedValue(success)
+    await submit()
+    expect(wrapper.find('[role="alert"]').exists()).toBe(false)
+    expect(wrapper.text()).toContain('Batman Begins')
+  })
+
+  it('已有結果時次數用完，保留原本的結果並顯示原因', async () => {
+    movieSearch.mockResolvedValueOnce(success).mockResolvedValueOnce({ data: limitError.response.data } as any)
+    const { wrapper, submit } = await search('batman')
+    await submit()
+    expect(wrapper.find('[role="alert"]').text()).toContain('查詢次數已用完')
+    expect(wrapper.text()).toContain('Batman Begins')
+  })
+
+  it('片名太短、結果太多時請使用者輸入更完整的片名', async () => {
+    movieSearch.mockResolvedValue({ data: { Response: 'False', Error: 'Too many results.' } } as any)
+    const { wrapper } = await search('a')
+    expect(wrapper.text()).toContain('結果太多，請輸入更完整的片名')
+    expect(wrapper.text()).not.toContain('查無資料')
   })
 
   it('加入收藏後再按一次會取消收藏，之後可以再加回來', async () => {
@@ -173,6 +204,15 @@ describe('電影搜尋頁', () => {
       await flushPromises()
       expect(movieSearch).toHaveBeenLastCalledWith({ title: 'batman', page: 2 })
       expect(titles()).toEqual(['m1', 'm2', 'm3'])
+    })
+
+    it('接續載入時次數用完，保留已載入的電影並說明原因', async () => {
+      const { wrapper, loadMore, titles } = await setup()
+      movieSearch.mockRejectedValueOnce(limitError)
+      await loadMore()
+      expect(titles()).toEqual(['m1', 'm2'])
+      expect(wrapper.findComponent(LoadMore).text()).toContain('查詢次數已用完')
+      expect(wrapper.text()).not.toContain('重試')
     })
 
     it('下一頁回傳空的結果時視為載入失敗', async () => {

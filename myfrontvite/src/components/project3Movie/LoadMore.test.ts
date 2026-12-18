@@ -45,6 +45,13 @@ describe('LoadMore', () => {
     expect(wrapper.emitted('load')).toHaveLength(1)
   })
 
+  it('查詢次數用完時說明原因，不自動載入也沒有重試按鈕', () => {
+    const wrapper = mount(LoadMore, { props: { status: 'limit' } })
+    expect(wrapper.text()).toContain('查詢次數已用完')
+    expect(wrapper.find('button').exists()).toBe(false)
+    expect(observe).not.toHaveBeenCalled()
+  })
+
   it('離開頁面時停止觀察', () => {
     const wrapper = mount(LoadMore, { props: { status: 'done' } })
     expect(wrapper.text()).toBe('沒有更多了')
