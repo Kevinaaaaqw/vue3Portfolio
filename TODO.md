@@ -5,7 +5,8 @@
 - **資料庫備份檔仍在 git 歷史**：`vue3PortfolioSQL`、`dataBase.bacpac` 已於 2026-12-18 移出 repo（決定不改寫歷史），本機另存於 repo 外的 `vue3Portfolio-db-backup`。bacpac 內含 `to_do_list`、`quadrants` 兩張表；`vue3PortfolioSQL` 是 SQL Server `.bak`，資料庫名 `OLDemo`，含主機名稱與 Windows 帳號，是否含密碼未還原確認。
 - **OMDb API key 寫死在前端（決定接受公開）**：`myfrontvite/src/api/project3Movie/movie/index.ts`。2026-12-18 使用者確認是免費方案（OMDb 標示每日上限 1,000 次），作品展示用，不另外隱藏。若電影搜尋查不到資料，先檢查是否超過當日額度。
 - **論壇、舊版待辦清單已拿掉路由，程式仍保留**：2026-12-18 從 `myfrontvite/src/router/index.ts` 移除 `/forum`、`/forum/list`、`/forum/article`、`/forum/login`、`/toDoList`（線上需要 `forum.json` 假資料伺服器與 `myback` 後端，Cloudflare Pages 上都沒有）。`views/forum/`、`views/toDoList.vue`、`api/forum/`、`api/vue3API/` 等程式沒刪；全站 404 頁仍 import `views/forum/notFoundPage.vue`。
-- **`/Article/:page` 顯示空白頁**：`App.vue` 只在路由名稱含 `home`、`toDoList`、`project3` 時渲染 `RouterView`，`Article` 不符合（2026-12-18 線上實測空白）。網站上未找到連到它的入口。同一原因造成的 404 空白已於 2026-12-18 修正（路由名稱改為 `homeNotFound`）；新增內部路由時名稱須符合上述規則。
+- **UI1 元件展示頁已拿掉路由，程式仍保留**：2026-12-18 從 `myfrontvite/src/router/index.ts` 移除 `/Article/:page`（網站上未找到入口），`views/Article.vue` 沒刪。
+- **新增內部路由時，名稱要含 `home`、`toDoList` 或 `project3`**：`App.vue` 依路由名稱決定版面，都不含就整頁空白（404 頁與 `/Article` 曾因此空白）。
 - **後端需要 .NET 8 runtime**：`myback` 是 net8.0；2026-12-17 這台電腦只有 .NET 10 runtime，以 `DOTNET_ROLL_FORWARD=Major` 才能啟動。
 - **前端沒有單元測試**：`npx vitest run` 回「No test files found」（exit 1）；Cypress 只有範本 `cypress/e2e/example.cy.ts`。
 
