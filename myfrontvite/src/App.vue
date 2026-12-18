@@ -31,10 +31,12 @@ const routerCheck = (pathName: string) => {
   <!-- <Menu /> -->
   <!-- 個人介紹 -->
   <PortfolioMenu class="fixed top-0 w-full z-1" v-if="routerCheck('home')" />
-  <div class="flex justify-center box-border" v-if="routerCheck('home')">
-    <RouterView class="py-100px" />
+  <div class="flex flex-col min-h-100dvh" v-if="routerCheck('home')">
+    <div class="flex flex-grow-1 justify-center box-border">
+      <RouterView class="py-100px" />
+    </div>
+    <PportfolioSelfFooter />
   </div>
-  <PportfolioSelfFooter class="" v-if="routerCheck('home')" />
 
   <!-- toDoList 作品清單  -->
   <MenuList v-if="routerCheck('toDoList')" />

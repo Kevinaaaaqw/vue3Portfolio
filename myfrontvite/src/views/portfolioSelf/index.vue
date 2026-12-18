@@ -2,10 +2,11 @@
 import { ref, inject, computed, watch } from 'vue'
 </script>
 <template>
-    <div class="flex w-full items-center justify-center gradient min-h-100dvh">
+    <!-- 上方留白含固定在頂端的 header；154px 是上下留白加 footer，讓卡片在較矮的螢幕縮小，整頁不出現捲軸 -->
+    <div class="flex w-full items-center justify-center gradient box-border !pt-78px sm-!pt-90px !pb-5">
         <div class="flex flex-wrap md-flex-nowrap justify-center gap-10 md-gap-5 w-full px-5">
             <div
-                class="w-full md-w-40% max-w-400px aspect-[300/400] bg-slate_green_pale flex flex-col gap-3 sm-gap-6 shadow items-center rounded">
+                class="w-full md-w-40% max-w-400px md-max-w-[min(400px,calc((100dvh-154px)*0.75))] aspect-[300/400] bg-slate_green_pale flex flex-col gap-3 sm-gap-6 shadow items-center rounded">
                 <img class="mt-40px max-w-50 w-100% object-cover aspect-square rounded-full object-[0px_0px]"
                     src="@/components/icons/1158433.jpg" alt="個人相片">
                 <div class="text-center font-bold text-2xl sm-text-4xl">黃凱群</div>
