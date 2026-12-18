@@ -2,7 +2,7 @@
 import { ref, inject, computed, watch } from 'vue'
 </script>
 <template>
-    <div class="flex w-full justify-center min-h-100dvh font-noto bg-beige_mist">
+    <div class="flex w-full justify-center min-h-100dvh bg-beige_mist">
         <div class="container">
 
             【 關於我 】

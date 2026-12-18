@@ -8,7 +8,7 @@ export default defineConfig({
             fonts: {
                 noto: [
                     {
-                        name: 'Noto Sans SC',
+                        name: 'Noto Sans TC',
                         weights: ['400', '700'],
                     },
                 ],

@@ -63,6 +63,18 @@ const routerCheck = (pathName: string) => {
   --danger: #D0021B;
 }
 
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+}
+
+/* 瀏覽器預設不讓這些元件繼承字型 */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
 a {
   text-decoration: none;
   color: inherit;
