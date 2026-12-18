@@ -153,6 +153,45 @@ describe('電影搜尋頁', () => {
     expect(movieSearch).toHaveBeenLastCalledWith({ title: 'batman', page: 2 })
   })
 
+  it.each([
+    ['次數用完', limitError],
+    ['網路錯誤', new Error('Network Error')]
+  ])('換頁時%s，頁碼維持在畫面上的那一頁，可以再按一次下一頁', async (_, error) => {
+    const twoPages = { data: { ...success.data, totalResults: '11' } } as any
+    movieSearch.mockResolvedValueOnce(twoPages).mockRejectedValueOnce(error).mockResolvedValueOnce(twoPages)
+    const { wrapper } = await search('batman')
+    const pageNumber = () => (wrapper.find('[aria-label="頁碼"]').element as HTMLSelectElement).value
+    await wrapper.find('[aria-label="下一頁"]').trigger('click')
+    await flushPromises()
+    expect(pageNumber()).toBe('1')
+
+    await wrapper.find('[aria-label="下一頁"]').trigger('click')
+    await flushPromises()
+    expect(movieSearch).toHaveBeenLastCalledWith({ title: 'batman', page: 2 })
+    expect(pageNumber()).toBe('2')
+  })
+
+  it('用選單選頁失敗時，選單回到畫面上的那一頁', async () => {
+    movieSearch.mockResolvedValueOnce({ data: { ...success.data, totalResults: '30' } } as any).mockRejectedValueOnce(new Error('Network Error'))
+    const { wrapper } = await search('batman')
+    const select = wrapper.find('[aria-label="頁碼"]')
+    await select.setValue('3')
+    await flushPromises()
+    expect(movieSearch).toHaveBeenLastCalledWith({ title: 'batman', page: 3 })
+    expect((select.element as HTMLSelectElement).value).toBe('1')
+  })
+
+  it('搜尋別部失敗後換頁，仍查畫面上結果的下一頁', async () => {
+    const twoPages = { data: { ...success.data, totalResults: '11' } } as any
+    movieSearch.mockResolvedValueOnce(twoPages).mockRejectedValueOnce(new Error('Network Error')).mockResolvedValueOnce(twoPages)
+    const { wrapper, submit } = await search('batman')
+    await wrapper.find('input').setValue('superman')
+    await submit()
+    await wrapper.find('[aria-label="下一頁"]').trigger('click')
+    await flushPromises()
+    expect(movieSearch).toHaveBeenLastCalledWith({ title: 'batman', page: 2 })
+  })
+
   it('按海報會開啟詳細資料', async () => {
     movieSearch.mockResolvedValue(success)
     const { wrapper } = await search('batman')

@@ -73,6 +73,8 @@ const searchMovieAPI = async () => {
             position: 'bottom-right',
         });
     } finally {
+        //失敗時頁碼與條件要退回畫面上的結果，否則頁碼和內容對不上，換頁也會查到別部電影
+        beforeSendSearch_API_Data.value = { ...shownQuery.value }
         loading.value = false
     }
 }
