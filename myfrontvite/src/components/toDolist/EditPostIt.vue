@@ -82,20 +82,9 @@ watch(() => [editData.value.isEdit], (a, b) => {
     display: block;
 }
 
-/* 拖曳中：放開會跟這張互換 */
-.drop-target,
 /* 拖曳中：放開會放在這個位置 */
 .drop-placeholder {
     outline: 2px dashed var(--base) !important;
-}
-
-.drop-target::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--base);
-    opacity: 0.15;
-    pointer-events: none;
 }
 
 .drop-placeholder {

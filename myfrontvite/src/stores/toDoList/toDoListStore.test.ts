@@ -74,53 +74,6 @@ describe('toDoListStore', () => {
     expect(store.toDoList.every((task) => !task.isEdit)).toBe(true)
   })
 
-  it('交換兩個任務的順序', () => {
-    const { store, titles } = setup(createTask('a'), createTask('b'), createTask('c'))
-    store.setDragIndex('0')
-    store.changeItems('2')
-    expect(titles()).toEqual(['c', 'b', 'a'])
-  })
-
-  it('交換後重要任務仍排在最前面', () => {
-    const { store, titles } = setup(createTask('important', { isImportant: true }), createTask('a'))
-    store.setDragIndex('0')
-    store.changeItems('1')
-    expect(titles()).toEqual(['important', 'a'])
-  })
-
-  it('拖曳來源不是數字時，順序不變', () => {
-    const { store, titles } = setup(createTask('a'), createTask('b'))
-    store.setDragIndex('abc')
-    store.changeItems('1')
-    expect(titles()).toEqual(['a', 'b'])
-  })
-
-  it('沒有設定拖曳來源就交換時，清單不變', () => {
-    const { store } = setup(createTask('a'), createTask('b'))
-    store.changeItems('0')
-    expect(store.toDoList).toEqual([createTask('a', { id: 1 }), createTask('b', { id: 2 })])
-  })
-
-  it.each([
-    ['來源超出範圍', '5', '0'],
-    ['來源是負數', '-1', '0'],
-    ['目標超出範圍', '0', '5'],
-    ['目標不是數字', '0', 'abc'],
-    ['目標是 undefined', '0', undefined]
-  ])('%s時，清單不變', (_, from, to) => {
-    const { store } = setup(createTask('a'), createTask('b'))
-    store.setDragIndex(from)
-    store.changeItems(to as string)
-    expect(store.toDoList).toEqual([createTask('a', { id: 1 }), createTask('b', { id: 2 })])
-  })
-
-  it('清單是空的時交換，清單仍是空的', () => {
-    const { store } = setup()
-    store.setDragIndex('0')
-    store.changeItems('0')
-    expect(store.toDoList).toEqual([])
-  })
-
   it('新增的任務會有不重複的 id', () => {
     const { store } = setup(createTask('a'), createTask('b'), createTask('c'))
     store.deleteDataList(store.toDoList[0])
@@ -153,13 +106,6 @@ describe('toDoListStore', () => {
       { ...old[1], id: 2 }
     ])
     localStorage.removeItem('toDoList')
-  })
-
-  it('不同類的任務不會交換', () => {
-    const { store, titles } = setup(createTask('重要', { isImportant: true }), createTask('a'), createTask('b'))
-    store.setDragIndex('2')
-    store.changeItems('0')
-    expect(titles()).toEqual(['重要', 'a', 'b'])
   })
 })
 

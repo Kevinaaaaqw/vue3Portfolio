@@ -74,31 +74,5 @@ export const toDoListStore = defineStore('toDoList', () => {
     }
 
 
-    //
-    //任務順序交換
-    //
-
-    const dragItem = ref<postIt>()
-
-    const dragIndex = ref<string>()
-
-    const setDragIndex = (index: string) => {
-        dragIndex.value = index
-    }
-
-    const changeItems = (index: string) => {
-        const from = parseInt(dragIndex.value as string)
-        const to = parseInt(index)
-        // 任一邊不存在時交換會把 undefined 寫進清單，並存進 localStorage
-        if (!isSameGroup(toDoList.value[from], toDoList.value[to])) return 0
-        dragItem.value = toDoList.value[to]
-        toDoList.value[to] = toDoList.value[from]
-        toDoList.value[from] = dragItem.value
-        sortTodolist()
-    }
-
-    //
-    //任務順序交換
-    //
-    return { toDoList, deleteWindowStatus, fillMissingIds, addTodolist, sortTodolist, editDataList, deleteDataList, reset, closeAll, setDragIndex, changeItems }
+    return { toDoList, deleteWindowStatus, fillMissingIds, addTodolist, sortTodolist, editDataList, deleteDataList, reset, closeAll }
 }, { persist: { storage: localStorage, afterRestore: ({ store }) => store.fillMissingIds() } })
