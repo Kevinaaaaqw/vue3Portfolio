@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import type { postIt } from './types/type';
 import { timeStore } from '@/stores/toDoList/timeStore'
 import { storeToRefs } from 'pinia'
@@ -9,7 +9,6 @@ const { lang } = storeToRefs(languageStore())
 const { uploadedTime } = timeStore()
 
 const model = defineModel<postIt>()
-const textAreaStatus = ref(false)
 
 //檔案上傳時間判斷
 const fileTime = computed(() => {
@@ -39,7 +38,7 @@ const changeFile = (data: any) => {
             <div class="grid grid-cols-2 gap-3">
                 <VueDatePicker :teleport="true" v-model="model.deadLineDate" format="yyyy/MM/dd" hide-input-icon
                     inputClassName="post-border-style" placeholder="yyyy/mm/dd" :enable-time-picker="false" />
-                <VueDatePicker :teleport="true" v-model="model.deadLineTime" format="hh:mm" hide-input-icon time-picker
+                <VueDatePicker :teleport="true" v-model="model.deadLineTime" format="HH:mm" hide-input-icon time-picker
                     inputClassName="post-border-style" placeholder="hh:mm" />
             </div>
         </div>
@@ -65,8 +64,7 @@ const changeFile = (data: any) => {
             <div class="mb-1.5 font-500">
                 <i class="fa-regular fa-comment-dots w-24px text-base"></i>{{ lang.comment }}
             </div>
-            <textarea @dblclick="textAreaStatus = false" @blur="textAreaStatus = true" :readonly="textAreaStatus"
-                v-model="model.comment" class="post-border-style block w-full h-96px p-2 resize-none text-1rem"></textarea>
+            <textarea v-model="model.comment" class="post-border-style block w-full h-96px p-2 resize-none text-1rem"></textarea>
         </label>
     </div>
 </template>

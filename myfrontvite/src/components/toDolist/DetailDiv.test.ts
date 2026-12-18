@@ -1,6 +1,8 @@
+import VueDatePicker from '@vuepic/vue-datepicker'
 import { mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { nextTick } from 'vue'
 import { sendElNotification } from '@/commonFunction/elnotification'
 import { languageStore } from '@/stores/toDoList/languageStore'
 import DetailDiv from './DetailDiv.vue'
@@ -76,5 +78,55 @@ describe('待辦附件', () => {
     await select()
     expect(attached()).toEqual({ file: null, date: '' })
     expect(sendElNotification).not.toHaveBeenCalled()
+  })
+})
+
+describe('待辦詳細欄位', () => {
+  const setup = (deadLineTime: postIt['deadLineTime'] = null) =>
+    mount(DetailDiv, {
+      props: {
+        modelValue: {
+          title: 'a',
+          isDone: false,
+          isImportant: false,
+          isEdit: true,
+          status: 'edit',
+          deadLineDate: '',
+          deadLineTime,
+          comment: '',
+          file: { file: null, date: '' }
+        }
+      },
+      global: { components: { VueDatePicker } }
+    })
+  const shownTime = async (deadLineTime: postIt['deadLineTime']) => {
+    const wrapper = setup(deadLineTime)
+    // 套件掛載後才填入顯示的文字
+    await nextTick()
+    return (wrapper.find('input[placeholder="hh:mm"]').element as HTMLInputElement).value
+  }
+
+  beforeEach(() => {
+    setActivePinia(createPinia())
+  })
+
+  it.each([
+    [14, 30, '14:30'],
+    [2, 30, '02:30'],
+    [0, 5, '00:05']
+  ])('完成時間 %i 時 %i 分以 24 小時制顯示為 %s', async (hours, minutes, expected) => {
+    expect(await shownTime({ hours, minutes, seconds: 0 })).toBe(expected)
+  })
+
+  it('沒有設定完成時間時欄位是空的', async () => {
+    expect(await shownTime(null)).toBe('')
+  })
+
+  it('離開說明欄後再回來，可以直接繼續打字', async () => {
+    const textarea = setup().find('textarea')
+    await textarea.trigger('focus')
+    await textarea.trigger('blur')
+    await textarea.trigger('focus')
+    expect(textarea.element.readOnly).toBe(false)
   })
 })
