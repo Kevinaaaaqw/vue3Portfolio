@@ -19,6 +19,8 @@
 | 輸出目錄 | `dist` |
 | 環境變數 | `NODE_VERSION=22`、`CYPRESS_INSTALL_BINARY=0` |
 
+網址不含 `#`（2026-12-18 起，路由用 `createWebHistory`），直接開 `/projects` 等子路徑時，主機要把找不到的網址都回傳 `index.html`。Cloudflare Pages 在輸出目錄沒有 `404.html` 時就是這樣運作，所以不要新增 `404.html`；換主機時要自行設定。
+
 論壇（`/forum`）與舊版待辦清單（`/toDoList`）需要 `forum.json` 假資料伺服器 / `myback` 後端，Cloudflare 上沒有這兩者，2026-12-18 已拿掉這兩組路由（頁面程式仍保留在 `myfrontvite/src/views/`）。
 
 舊站 `Kevinaaaaqw.github.io` 已於 2026-12-17 停止發布（GitHub Pages unpublished），repo 保留、不封存，2026-12-18 改為私人。

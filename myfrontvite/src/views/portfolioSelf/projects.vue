@@ -102,7 +102,7 @@ const bakery = {
                 依照 <a class="text-sub_1 hover:text-red underline_expand" href="https://hexschool.github.io/THE_F2E_Design/todolist/#artboard0"
                     target="_blank">設計圖</a> 製作的待辦清單。
             </ProjectCard>
-            <ProjectCard v-bind="bakery" :image="bakeryImage" href="./bakery/DoBest.html">
+            <ProjectCard v-bind="bakery" :image="bakeryImage" href="/bakery/DoBest.html">
                 資展國際在學期間作品，約 40 小時完成的靜態網頁。
             </ProjectCard>
         </div>

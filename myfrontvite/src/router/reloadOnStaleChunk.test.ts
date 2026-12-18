@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { reloadOnStaleChunk } from './reloadOnStaleChunk'
 
-const setup = ({ onLine = true, href = 'https://example.test/#/' } = {}) => {
+const setup = ({ onLine = true, href = 'https://example.test/' } = {}) => {
   const events = new EventTarget()
   const reload = vi.fn()
   const pushState = vi.fn()
@@ -17,7 +17,7 @@ const setup = ({ onLine = true, href = 'https://example.test/#/' } = {}) => {
     onError: (handler: typeof onError) => {
       onError = handler
     },
-    resolve: (to: { fullPath: string }) => ({ href: '/#' + to.fullPath })
+    resolve: (to: { fullPath: string }) => ({ href: to.fullPath })
   }
   reloadOnStaleChunk(router as any, win as any)
 
@@ -44,12 +44,12 @@ describe('reloadOnStaleChunk', () => {
   it('換頁時檔案載入失敗，會前往目標頁並重新整理', () => {
     const { failChunk, reload, pushState } = setup()
     failChunk(new Error('chunk'), projects)
-    expect(pushState).toHaveBeenCalledWith(null, '', 'https://example.test/#/projects')
+    expect(pushState).toHaveBeenCalledWith(null, '', 'https://example.test/projects')
     expect(reload).toHaveBeenCalledTimes(1)
   })
 
   it('網址已經是目標頁時只重新整理，不多加一筆瀏覽紀錄', () => {
-    const { failChunk, reload, pushState } = setup({ href: 'https://example.test/#/projects' })
+    const { failChunk, reload, pushState } = setup({ href: 'https://example.test/projects' })
     failChunk(new Error('chunk'), projects)
     expect(pushState).not.toHaveBeenCalled()
     expect(reload).toHaveBeenCalledTimes(1)
