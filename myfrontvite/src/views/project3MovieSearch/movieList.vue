@@ -133,7 +133,7 @@ const cellStyle = (): CSSProperties => {
                                     getMovieDetail(scope.row)
                                     showDeleteDialog = true
                                 }
-                                    ">刪除蒐藏</el-button>
+                                    ">刪除收藏</el-button>
                             </div>
                             <div>
                                 <el-button type="success" @click="() => {
@@ -168,7 +168,7 @@ const cellStyle = (): CSSProperties => {
                                 <el-descriptions-item label="電影名稱：" label-class-name="md-text-2xl"
                                     class-name="md-text-2xl">{{
                                         movieDetails.Title }}</el-descriptions-item>
-                                <el-descriptions-item label="發行年分：" label-class-name="md-text-2xl"
+                                <el-descriptions-item label="發行年份：" label-class-name="md-text-2xl"
                                     class-name="md-text-2xl">{{
                                         movieDetails.Year }}</el-descriptions-item>
                                 <el-descriptions-item label="類型：" label-class-name="md-text-2xl"

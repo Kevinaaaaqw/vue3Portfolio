@@ -56,7 +56,7 @@ describe('電影收藏頁', () => {
 
   it('確定刪除後移除該電影並通知成功', async () => {
     const { store, click, rows } = await setup(2)
-    await click('刪除蒐藏')
+    await click('刪除收藏')
     expect(store.getMovieList()).toHaveLength(2)
     await click('確定')
     expect(rows()).toEqual(['movie-2'])
@@ -65,7 +65,7 @@ describe('電影收藏頁', () => {
 
   it('取消刪除時保留收藏', async () => {
     const { store, click } = await setup(1)
-    await click('刪除蒐藏')
+    await click('刪除收藏')
     await click('取消')
     expect(store.getMovieList()).toHaveLength(1)
     expect(ElNotification).not.toHaveBeenCalled()
@@ -74,7 +74,7 @@ describe('電影收藏頁', () => {
   it('刪掉最後一頁唯一的一筆後，回到前一頁', async () => {
     const { click, rows } = await setup(11)
     await click('2', '.el-pager .number')
-    await click('刪除蒐藏')
+    await click('刪除收藏')
     await click('確定')
     expect(rows()).toHaveLength(10)
   })

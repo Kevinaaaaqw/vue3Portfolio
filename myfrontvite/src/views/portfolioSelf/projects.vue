@@ -18,7 +18,7 @@ import { ElCollapse, ElCollapseItem } from 'element-plus'
                         class="w-full h-fit md-mt-8 button_bg_slide">
                         <div class="border-s-10 border-solid border-steel_blue h-fit text-2xl px-4 py-2">
                             <div class="font-bold">
-                                遊戲： 60-seconds-reatomized 全成就攻略
+                                遊戲： 60 Seconds! Reatomized 全成就攻略
                             </div>
                             <div class="font-bold text-lg flex justify-between text-black flex-wrap gap-3">
                                 <div>
@@ -58,7 +58,7 @@ import { ElCollapse, ElCollapseItem } from 'element-plus'
                                         </li>
                                         <li>利用CSS 相關效果：
                                             <div>
-                                                利用 background-attachment：fiexd 並動態調整位置製造出另類的圖片呈現方式。<br>
+                                                利用 background-attachment: fixed 並動態調整位置製造出另類的圖片呈現方式。<br>
                                                 研究官網的CSS並嘗試複刻出文字效果。
                                             </div>
                                         </li>
@@ -113,7 +113,7 @@ import { ElCollapse, ElCollapseItem } from 'element-plus'
                                 <li>
                                     <div>功能實現：</div>
                                     <ul class="[&>li>div]:ps-4">
-                                        <li>依照電影名稱、發行年分、類型搜尋影片：
+                                        <li>依照電影名稱、發行年份、類型搜尋影片：
                                             <div>
                                                 依照參數規格送API，資料是依照頁數回傳10筆資料，所以每切換一次頁數跑一次API
                                             </div>
@@ -152,7 +152,7 @@ import { ElCollapse, ElCollapseItem } from 'element-plus'
                             依照 <a class="text-blue hover:text-red underline_expand"
                                 href="https://hexschool.github.io/THE_F2E_Design/todolist/#artboard0"
                                 target="_blank">設計圖</a> 做的 to
-                            do list 功能頁面，
+                            do list 功能頁面。
                         </div>
                         <div class="grid ">
                             <ul
@@ -172,7 +172,7 @@ import { ElCollapse, ElCollapseItem } from 'element-plus'
                                 <li>
                                     <div>功能實現：</div>
                                     <ul class="[&>li>div]:ps-4">
-                                        <li>新增、編輯、刪除代辦事項：
+                                        <li>新增、編輯、刪除待辦事項：
                                             <div>
                                                 任務下方會依照是否有 完成日、附件、詳細說明顯示圖示。
                                             </div>
@@ -216,7 +216,7 @@ import { ElCollapse, ElCollapseItem } from 'element-plus'
                     <a href="./bakery/DoBest.html" target="_blank" class="w-full h-fit md-mt-8 button_bg_slide">
                         <div class="border-s-10 border-solid border-steel_blue h-fit text-2xl px-4 py-2">
                             <div class="font-bold">
-                                資策會小專成果技術展示
+                                資展國際（原資策會）前端工程師就業養成班 小專成果技術展示
                             </div>
                             <div class="font-bold text-lg flex justify-between text-black flex-wrap gap-3">
                                 <div>
@@ -228,7 +228,7 @@ import { ElCollapse, ElCollapseItem } from 'element-plus'
                     </a>
                     <div class="px-6 line-height-normal flex flex-col gap-4">
                         <div>
-                            本作品是資展國際前端就業養成班的在學期間作品，旨在測試是否能夠運用基本的 HTML、CSS 和 JavaScript 製作靜態頁面。開發過程大約持續了 40 小時，
+                            本作品是資展國際（原資策會）前端工程師就業養成班的在學期間作品，旨在測試是否能夠運用基本的 HTML、CSS 和 JavaScript 製作靜態頁面。開發過程大約持續了 40 小時。
                         </div>
                         <div class="grid ">
                             <ul
@@ -257,7 +257,7 @@ import { ElCollapse, ElCollapseItem } from 'element-plus'
                                         <li>登入操作錯誤時提示</li>
                                         <li>錯誤次數過多的懲罰時間：
                                             <div>
-                                                輸入錯誤就加 count，達滿 3 次就進入懲罰時間，使用 setTimeout 倒數，歸零時重製錯誤次數。
+                                                輸入錯誤就加 count，達滿 3 次就進入懲罰時間，使用 setTimeout 倒數，歸零時重置錯誤次數。
                                             </div>
                                         </li>
                                         <li>帳號和密碼輸入框獲得焦點時修改 CSS：
