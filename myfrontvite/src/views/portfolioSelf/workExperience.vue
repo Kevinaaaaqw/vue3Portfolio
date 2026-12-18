@@ -24,7 +24,7 @@ const secondaryActiveNames_2 = ref()
                 <div
                     class="flex-wrap md-flex-nowrap bg-beige_mist w-full flex justify-between rounded-1 p-5 sm-p-10 shadow-xl box-border gap-50px">
                     <div class="w-full md-w-30% max-md:divider max-md:mb--32px">
-                        <div class="mb-4"><span class="text-blue text-xl font-bold">2024.11 - 至今</span></div>
+                        <div class="mb-4"><span class="text-sub_1 text-xl font-bold">2024.11 - 至今</span></div>
                         <div class="text-xl mb-4">台中市</div>
                         <div class="mb-4 font-bold">醫療影像軟體公司（前端工程師）</div>
                     </div>
@@ -35,7 +35,7 @@ const secondaryActiveNames_2 = ref()
                 <div
                     class="flex-wrap md-flex-nowrap bg-beige_mist w-full flex justify-between rounded-1 p-5 sm-p-10 shadow-xl box-border gap-50px">
                     <div class="w-full md-w-30% max-md:divider max-md:mb--32px">
-                        <div class="mb-4"><span class="text-blue text-xl font-bold">2024.6 - 2024.9</span></div>
+                        <div class="mb-4"><span class="text-sub_1 text-xl font-bold">2024.6 - 2024.9</span></div>
                         <div class="text-xl mb-4">台中市</div>
                         <div class="mb-4 font-bold">創創數位科技股份有限公司</div>
                         <div class="">408台中市南屯區文心路一段186號20F</div>
@@ -49,7 +49,7 @@ const secondaryActiveNames_2 = ref()
                 <div
                     class="flex-wrap md-flex-nowrap bg-beige_mist w-full flex justify-between rounded-1 p-5 sm-p-10 shadow-xl box-border gap-50px">
                     <div class="w-full md-w-30% max-md:divider max-md:mb--32px">
-                        <div class="mb-4"><span class="text-blue text-xl font-bold">2023.9 - 2024.4</span></div>
+                        <div class="mb-4"><span class="text-sub_1 text-xl font-bold">2023.9 - 2024.4</span></div>
                         <div class="text-xl mb-4">台中市</div>
                         <div class="mb-4 font-bold">天方科技實業股份有限公司</div>
                         <div class=""> 408台中市南屯區萬和路一段37號</div>
@@ -72,7 +72,7 @@ const secondaryActiveNames_2 = ref()
                 <div
                     class="flex-wrap md-flex-nowrap bg-beige_mist w-full flex justify-between rounded-1 p-5 sm-p-10 shadow-xl box-border gap-50px">
                     <div class="w-full md-w-30% max-md:divider max-md:mb--32px">
-                        <div class="mb-4"><span class="text-blue text-xl font-bold">2023.3 - 2023.8</span></div>
+                        <div class="mb-4"><span class="text-sub_1 text-xl font-bold">2023.3 - 2023.8</span></div>
                         <div class="text-xl mb-4">資展國際（原資策會）前端工程師就業養成班</div>
                         <!-- <div class="mb-4 font-bold"></div> -->
                         <div class="">台中市南屯區公益路二段51號18樓</div>
@@ -85,7 +85,7 @@ const secondaryActiveNames_2 = ref()
                 <div
                     class="flex-wrap md-flex-nowrap bg-beige_mist w-full flex justify-between rounded-1 p-5 sm-p-10 shadow-xl box-border gap-50px">
                     <div class="w-full md-w-30% max-md:divider max-md:mb--32px">
-                        <div class="mb-4"><span class="text-blue text-xl font-bold">2016.9 - 2020.7</span></div>
+                        <div class="mb-4"><span class="text-sub_1 text-xl font-bold">2016.9 - 2020.7</span></div>
                         <div class="text-xl mb-4">中國文化大學</div>
                         <div class="mb-4 font-bold">園藝暨生物技術學系 學士</div>
                         <div class="">臺北市11114陽明山華岡路55號</div>

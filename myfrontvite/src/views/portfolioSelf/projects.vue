@@ -93,7 +93,7 @@ import { ElCollapse, ElCollapseItem } from 'element-plus'
                     </a>
                     <div class="px-6 line-height-normal flex flex-col gap-4">
                         <div>
-                            串接 <a class="text-blue hover:text-red underline_expand" href="https://www.omdbapi.com/"
+                            串接 <a class="text-sub_1 hover:text-red underline_expand" href="https://www.omdbapi.com/"
                                 target="_blank">OMDb API</a> 提供影片搜尋、加入口袋片單功能
                         </div>
                         <div class="grid ">
@@ -149,7 +149,7 @@ import { ElCollapse, ElCollapseItem } from 'element-plus'
                     </a>
                     <div class="px-6 line-height-normal flex flex-col gap-4">
                         <div>
-                            依照 <a class="text-blue hover:text-red underline_expand"
+                            依照 <a class="text-sub_1 hover:text-red underline_expand"
                                 href="https://hexschool.github.io/THE_F2E_Design/todolist/#artboard0"
                                 target="_blank">設計圖</a> 做的 to
                             do list 功能頁面。
