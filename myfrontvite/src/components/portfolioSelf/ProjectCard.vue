@@ -26,7 +26,7 @@ const isOpen = ref(false)
         </a>
         <a :href="href" target="_blank"
             class="group block p-6 box-border w-full h-fit md-col-start-2 md-row-start-1 md-row-span-2">
-            <img class="block w-full aspect-[16/10]" :class="fullImage ? 'object-contain' : 'object-cover object-top'"
+            <img class="box-border border-1 border-solid border-bg-2 block w-full aspect-[16/10]" :class="fullImage ? 'object-contain' : 'object-cover object-top'"
                 :src="image" alt="">
             <div class="btn mt-4 text-center bg-base text-white group-hover:bg-deep_slate_green">
                 前往網站<i class="fa-solid fa-arrow-up-right-from-square ms-2 text-sm"></i>
