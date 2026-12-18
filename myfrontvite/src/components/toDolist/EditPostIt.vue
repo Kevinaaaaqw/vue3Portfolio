@@ -19,8 +19,9 @@ watch(props, () => {
 const sendStatus = () => {
     if (editData.value.isDone) {
         editData.value.isImportant = false
-        editDataList({ isDone: editData.value.isDone, isImportant: editData.value.isImportant, isEdit: editData.value.isEdit }, props.index)
     }
+    // 寫回清單會重新排序並用清單內容蓋掉 editData，未儲存的文字會遺失，所以編輯中等儲存時再一起寫入
+    if (editData.value.isEdit) return
     editDataList({ isDone: editData.value.isDone, isImportant: editData.value.isImportant, isEdit: editData.value.isEdit }, props.index)
     toDoListStore().sortTodolist()
 }
@@ -31,8 +32,10 @@ const cancle = () => {
 }
 
 const save = () => {
+    if (!editData.value.title.trim()) return
     editDataList({ ...editData.value, isEdit: false }, props.index)
     editData.value = { ...props.data }
+    toDoListStore().sortTodolist()
 }
 
 const duration500 = ref()

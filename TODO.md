@@ -8,5 +8,6 @@
 - **UI1 元件展示頁已拿掉路由，程式仍保留**：2026-12-18 從 `myfrontvite/src/router/index.ts` 移除 `/Article/:page`（網站上未找到入口），`views/Article.vue` 沒刪。
 - **新增內部路由時，名稱要含 `home`、`toDoList` 或 `project3`**：`App.vue` 依路由名稱決定版面，都不含就整頁空白（404 頁與 `/Article` 曾因此空白）。
 - **後端需要 .NET 8 runtime**：`myback` 是 net8.0；2026-12-17 這台電腦只有 .NET 10 runtime，以 `DOTNET_ROLL_FORWARD=Major` 才能啟動。
+- **編輯待辦時按其他任務的星號，未儲存的文字會消失**：2026-12-18 本機實測，編輯 A 時按 B 的星號，清單重新排序後 A 的編輯畫面關閉、文字遺失。任務沒有固定 id，`MyTasksView.vue` 以 index 當 key；要修需先替任務加 id（會影響已存在 localStorage 的資料）。編輯中按自己的星號或勾選完成已修正。
 - **前端單元測試涵蓋範圍**：在 `myfrontvite` 跑 `npx vitest run`。有測試的是舊分頁重整、待辦與電影收藏的 store、待辦附件、上傳時間文字、電影搜尋（API 與頁面）、電影類型翻譯；履歷頁、其他待辦清單元件、電影收藏頁沒有測試。Cypress 只有範本 `cypress/e2e/example.cy.ts`。
 - **部署後舊分頁換頁會自動重整一次**：程式有改動的部署會換掉 JS 檔名，部署前就開著的分頁會要到不存在的舊檔；2026-12-18 加上 `myfrontvite/src/router/reloadOnStaleChunk.ts` 處理。重整會清掉頁面上未保存的輸入；若重整後檔案仍載入失敗，該頁會是空白，60 秒內不再重試。
