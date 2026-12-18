@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <!-- 深色模式的瀏覽器分頁是深底，深藍會看不見 -->
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .stem { fill: #8db4da }
+      .arrow { stroke: #fff }
+    }
+  </style>
+  <path class="stem" fill="#4777a6" d="M4 4h8v32H4z"/>
+  <path class="arrow" fill="none" stroke="#002366" stroke-width="8" d="M34 6 20 20l14 14"/>
+</svg>

@@ -10,8 +10,12 @@ import Menu from "@/components/menu.vue";
 <template>
     <Menu class="p-1 sm-p-10px">
         <template #logo>
-            <div class="h-50px mx-3% max-sm-w-[100px]">
-                <img class="object-contain h-full w-full" src="@/components/icons/logo.png" alt="">
+            <div class="h-50px mx-3 flex items-center gap-1.5 sm-gap-2.5 text-base whitespace-nowrap">
+                <img class="h-28px w-28px sm-h-40px sm-w-40px" src="/logo.svg" alt="">
+                <div>
+                    <div class="font-bold text-size-[16px] sm-text-size-[20px] tracking-wider line-height-tight">KEVIN</div>
+                    <div class="max-sm-hidden text-size-[13px] text-deep_slate_green line-height-tight">前端工程師</div>
+                </div>
             </div>
         </template>
         <MenuItem>
