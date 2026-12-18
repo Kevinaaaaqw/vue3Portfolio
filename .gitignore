@@ -6,3 +6,8 @@ obj/
 
 # Vite 啟動時產生的暫存設定檔
 *.timestamp-*.mjs
+
+# 資料庫備份可能含資料與主機資訊，repo 是公開的；備份另存於 repo 外
+*.bacpac
+*.bak
+vue3PortfolioSQL

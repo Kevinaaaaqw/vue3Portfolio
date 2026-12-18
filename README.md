@@ -5,7 +5,8 @@
 | `myfrontvite/` | 前端（Vue 3 + Vite + Element Plus + Pinia + UnoCSS）：履歷網站（首頁、工作經歷、作品集），以及論壇、待辦清單、電影搜尋等作品頁 |
 | `myback/` | 後端（ASP.NET Core 8 Web API + EF Core + SQL Server），目前只有待辦清單 API |
 | `forum.json` | 論壇 API 的設定檔（port 3001、前綴 `myback`），欄位格式與 Mockoon 相同 |
-| `vue3PortfolioSQL`、`dataBase.bacpac` | SQL Server 資料庫備份 / 匯出 |
+
+資料庫備份（`vue3PortfolioSQL`、`dataBase.bacpac`）已於 2026-12-18 移出 repo，另存於本機 repo 外的 `vue3Portfolio-db-backup` 資料夾；舊版仍可從 git 歷史取得。
 
 ## 部署
 
