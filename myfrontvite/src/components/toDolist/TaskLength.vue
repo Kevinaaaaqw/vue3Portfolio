@@ -19,7 +19,7 @@ const tasksLength = computed(() => {
 
 </script>
 <template>
-    <div class="status ms-3%">
+    <div class="text-deep_slate_green">
         {{ tasksLength }}
     </div>
 </template>

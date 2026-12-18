@@ -40,7 +40,8 @@ const routerCheck = (pathName: string) => {
 
   <!-- toDoList 作品清單  -->
   <MenuList v-if="routerCheck('toDoList')" />
-  <div class="bg-bg-6 w-full flex justify-center box-border min-h-100vh" v-if="routerCheck('toDoList')">
+  <!-- 60px 是上方選單的高度 -->
+  <div class="bg-beige_mist w-full flex justify-center box-border min-h-[calc(100dvh-60px)]" v-if="routerCheck('toDoList')">
     <RouterView />
   </div>
 
@@ -60,9 +61,8 @@ const routerCheck = (pathName: string) => {
 </template>
 <style>
 :root {
-  --base: #4A90E2;
+  --base: #002366;
   --bg-4: #FFFFFF;
-  --bg-2: #C8C8C8;
   --danger: #D0021B;
 }
 

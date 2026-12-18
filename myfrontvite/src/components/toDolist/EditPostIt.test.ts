@@ -34,7 +34,7 @@ const setup = (...tasks: postIt[]) => {
   const wrapper = mount(List, { global: { stubs: { VueDatePicker: true } } })
   const item = (index: number) => {
     const root = () => wrapper.findAllComponents(EditPostIt)[index]
-    const button = (i: number) => root().findComponent(PostItButton).findAll('.title')[i]
+    const button = (i: number) => root().findComponent(PostItButton).findAll('button')[i]
     return {
       isEditing: () => root().find('input[type=text]').exists(),
       title: () => (root().find('input[type=text]').element as HTMLInputElement).value,

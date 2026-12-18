@@ -29,76 +29,66 @@ const changeFile = (data: any) => {
 }
 </script>
 <template>
-    <div v-if="model" class="m-t-3 flex justify-center">
-        <div class="w-80%">
-            <!-- 時間選擇 -->
-            <div class="h90px">
-                <div class="flex children:m-2 items-center">
-                    <i class="fa-solid fa-calendar-days" style="color: #000000;"></i>
-                    <div class="subtitle">{{ lang.deadLine }}</div>
-                </div>
-                <div class="subtitle ms-38px flex">
-                    <div class="w-162px">
-                        <VueDatePicker v-if="model" v-model="model.deadLineDate" format="yyyy/MM/dd" hide-input-icon
-                            inputClassName="post-border-style" placeholder="yyyy/mm/dd" :enable-time-picker="false" />
-                    </div>
-                    <div class="w-162px ms-2">
-                        <VueDatePicker v-if="model" v-model="model.deadLineTime" format="hh:mm" hide-input-icon
-                            time-picker inputClassName="post-border-style" placeholder="hh:mm" />
-                    </div>
-                </div>
+    <div v-if="model" class="p-4 border-0 border-t-1 border-solid border-bg-2 flex flex-col gap-4">
+        <!-- 時間選擇 -->
+        <div>
+            <div class="mb-1.5 font-500">
+                <i class="fa-solid fa-calendar-days w-24px text-base"></i>{{ lang.deadLine }}
             </div>
-            <!-- 檔案選擇 -->
-            <div class="h90px">
-                <div class="flex children:m-2 items-center">
-                    <i class="fa-regular fa-file" style="color: #000000;"></i>
-                    <div class="subtitle">{{ lang.file }}</div>
-                </div>
-                <div class="subtitle ms-38px flex items-center">
-                    <div class="me-2">
-                        <div class="paragraph">{{ model.file?.name }}</div>
-                        <div class="placeholder">{{ fileTime }}</div>
-                    </div>
-                    <label>
-                        <input @change="(data: any) => changeFile(data)" type="file" style="display: none;">
-                        <i class="fa-solid fa-square-plus cursor-pointer fa-xl text-bg-2 hover:text-base_1"></i>
-                    </label>
-                </div>
+            <!-- 卡片展開動畫會裁掉超出的內容，日曆要放到 body 才看得到完整 -->
+            <div class="grid grid-cols-2 gap-3">
+                <VueDatePicker :teleport="true" v-model="model.deadLineDate" format="yyyy/MM/dd" hide-input-icon
+                    inputClassName="post-border-style" placeholder="yyyy/mm/dd" :enable-time-picker="false" />
+                <VueDatePicker :teleport="true" v-model="model.deadLineTime" format="hh:mm" hide-input-icon time-picker
+                    inputClassName="post-border-style" placeholder="hh:mm" />
             </div>
-            <!-- 備註 -->
-            <div>
-                <div class="flex children:m-2 items-center">
-                    <i class="fa-regular fa-comment-dots" style="color: #000000;"></i>
-                    <div class="subtitle">{{ lang.comment }}</div>
-                </div>
-                <div class="subtitle ms-38px flex items-center">
-                    <textarea @dblclick="textAreaStatus = false" @blur="textAreaStatus = true"
-                        :readonly="textAreaStatus" v-model="model.comment"
-                        class="w-400px resize-none min-h-100px paragraph post-border-style"></textarea>
+        </div>
+        <!-- 檔案選擇 -->
+        <div>
+            <div class="mb-1.5 font-500">
+                <i class="fa-regular fa-file w-24px text-base"></i>{{ lang.file }}
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <label
+                    class="relative h-40px box-border px-3 flex items-center gap-2 rounded border-1 border-solid border-base text-base cursor-pointer hover:bg-beige_mist focus-within:outline focus-within:outline-2 focus-within:outline-offset-2">
+                    <input class="absolute w-0 h-0 opacity-0" type="file" @change="(data: any) => changeFile(data)">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>{{ lang.selectFile }}
+                </label>
+                <div v-if="model.file?.name" class="min-w-0">
+                    <div class="break-all">{{ model.file.name }}</div>
+                    <div class="text-sm text-deep_slate_green">{{ fileTime }}</div>
                 </div>
             </div>
         </div>
+        <!-- 備註 -->
+        <label>
+            <div class="mb-1.5 font-500">
+                <i class="fa-regular fa-comment-dots w-24px text-base"></i>{{ lang.comment }}
+            </div>
+            <textarea @dblclick="textAreaStatus = false" @blur="textAreaStatus = true" :readonly="textAreaStatus"
+                v-model="model.comment" class="post-border-style block w-full h-96px p-2 resize-none text-1rem"></textarea>
+        </label>
     </div>
 </template>
 <style>
-.post-border-style {
+/* 日期欄位的樣式由套件提供，要多一層選擇器才蓋得過 */
+.post-border-style,
+.dp__input.post-border-style {
     box-sizing: border-box;
-    border-radius: 2px;
-    border: none;
+    border-radius: 4px;
+    border: 1px solid #87929d;
+    font-family: inherit;
 }
 
-.post-border-style:focus {
+.dp__input.post-border-style {
+    height: 40px;
+}
+
+.post-border-style:hover,
+.post-border-style:focus,
+.dp__input.post-border-style:hover {
     outline: none;
-}
-
-.post-border-style:hover {
-    border: 1px solid var(--base_1);
-    box-shadow: 0 0 4px var(--base_1);
-}
-
-.post-border-danger:hover {
-    border-color: var(--danger);
-    border: 1px solid var(--danger);
-    box-shadow: 0 0 4px var(--danger);
+    border-color: var(--base);
+    box-shadow: 0 0 0 1px var(--base);
 }
 </style>

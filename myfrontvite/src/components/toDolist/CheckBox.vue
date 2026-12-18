@@ -34,8 +34,8 @@ const checkmarkClass = computed(() => {
 
 //勾選樣式
 const checkedBg = computed(() => {
-    if (model.value) return 'checkmark'
-    return ' bg-bg-4 hover:bg-bg-6'
+    if (model.value) return 'checkmark border-base'
+    return 'bg-white border-deep_slate_green hover:bg-beige_mist'
 })
 
 //字體大小
@@ -56,9 +56,9 @@ const fontFamily = computed(() => {
 </script>
 <template>
     <label class="flex items-center cursor-pointer">
-        <div :class="checkboxClass + ' relative bg-red'">
-            <input v-model="model" type="checkbox" class="absolute w-0 h-0">
-            <span :class="`${checkboxClass} ${checkedBg} ${checkmarkClass} absolute top-0 left-0`"></span>
+        <div :class="checkboxClass + ' relative'">
+            <input v-model="model" type="checkbox" class="peer absolute w-0 h-0 opacity-0">
+            <span :class="`${checkboxClass} ${checkedBg} ${checkmarkClass} absolute top-0 left-0 box-border border-2 border-solid rounded peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-base`"></span>
         </div>
         <span :class="`${fontFamily} ms-3`"> {{ props.label }}</span>
     </label>

@@ -9,14 +9,14 @@ toDoListStore().closeAll()
 
 </script>
 <template>
-    <div class="w-310px md-w-620px">
-        <div class="mt-2 mb-2">
+    <div class="w-[min(720px,calc(100%-16px))] py-4">
+        <div>
             <AddPostIt />
         </div>
-        <div class="mt-2 mb-2">
+        <div>
             <TaskList />
         </div>
-        <div class="flex justify-between">
+        <div class="mt-4 flex items-center justify-between">
             <TaskLength task-count-type="taskLeft" />
             <LanguageSelect />
         </div>

@@ -27,10 +27,6 @@ const turnIsEdit = () => {
     if (model.value) (model.value.isEdit = true)
 }
 
-const haveItems = computed(() => {
-    return ((model.value?.deadLineDate || model.value?.file.file || model.value?.comment) && !model.value?.isEdit)
-})
-
 //時間
 const time = computed(() => {
     if (model.value?.deadLineDate) {
@@ -48,62 +44,52 @@ const deleteWindow = ref(false)
 
 </script>
 <template>
-    <div class="relative flex flex-wrap w-full post-hr"
-        :class="{ 'bg-choose': model?.isImportant, 'h-105px': haveItems, 'h-76px': !haveItems }">
-        <div :class="`w-full h-76px relative flex items-center gap-3 px-3 justify-between`">
-            <div class="ps-2 flex h-76px items-center">
-                <div class="max-md-hidden">
-                    <ChexkBox v-if="model" v-model="model.isDone" size="md" @change="() => emit('sendStatus')" />
-                </div>
-                <div class="md-hidden">
-                    <ChexkBox v-if="model" v-model="model.isDone" size="sm" @change="() => emit('sendStatus')" />
-                </div>
-                <input v-if="model && !props.isTitle" type="text" v-model="model.title"
-                    :class="{ 'decoration-line-through': model?.isDone }"
-                    class="border-none h-28px focus:outline-none w-150px md:w-400px bg-bg-1/0 title cursor-pointer hover:bg-bg-6 placeholder:title"
-                    :placeholder="lang.typeSomethingHere" />
-
-                <div v-else>
-                    <div :class="{ 'decoration-line-through': model?.isDone }"
-                        class="border-none h-28px focus:outline-none w-150px md:w-400px title relative flex items-center">
-                        <div class="overflow-hidden text-ellipsis" :title="model?.title">
-                            {{ model?.title }}
-                        </div>
-                    </div>
-                    <div class="absolute children:me-3 p-t-1 h-24px flex items-center placeholder">
-                        <div v-if="model?.deadLineDate">
-                            <i v-if="model?.deadLineDate" class="fa-solid fa-calendar-days"></i>
-                            {{ time }}
-                        </div>
-                        <i v-if="model?.file.file" class="fa-regular fa-file"></i>
-                        <i v-if="model?.comment" class="fa-regular fa-comment-dots"></i>
-                    </div>
-                </div>
+    <div class="min-h-64px box-border flex items-center gap-2 py-2 pe-2" :class="model?.isImportant ? 'ps-11px' : 'ps-4'">
+        <ChexkBox v-if="model" v-model="model.isDone" class="h-40px" size="md" @change="() => emit('sendStatus')" />
+        <input v-if="model && !props.isTitle" type="text" v-model="model.title"
+            :class="{ 'decoration-line-through': model?.isDone }"
+            class="post-border-style flex-1 min-w-0 h-40px px-2 text-18px font-500" :placeholder="lang.typeSomethingHere"
+            :aria-label="lang.title" />
+        <div v-else class="flex-1 min-w-0">
+            <div class="text-18px font-500 truncate" :class="{ 'line-through text-deep_slate_green': model?.isDone }"
+                :title="model?.title">
+                {{ model?.title }}
             </div>
-            <!-- 圖示狀態 -->
-            <div class="flex items-center gap-2 md-gap-4 children:cursor-pointer">
-                <div class="w-fit flex items-center justify-center" @click="() => handelisImportant()">
-                    <img v-if="model && model.isImportant" class="w-16px md-w-24px" :src="starSolid" alt="">
-                    <img v-else class="w-16px md-w-24px" :src="starRegular" alt="">
+            <div class="task-meta flex gap-3 text-sm text-deep_slate_green">
+                <div v-if="model?.deadLineDate" class="whitespace-nowrap">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    {{ time }}
                 </div>
-                <div>
-                    <solidPen v-if="model && model.isEdit" class="font-size-16px md-font-size-24px" />
-                    <solidPenEdit v-else class="font-size-16px md-font-size-24px" @click="() => turnIsEdit()" />
+                <div v-if="model?.file.file" class="truncate">
+                    <i class="fa-regular fa-file"></i>
+                    {{ model.file.name }}
                 </div>
-                <i class="fa-solid fa-trash font-size-16px md-font-size-24px hover:text-red"
-                    @click="() => { deleteWindow = true; deleteWindowStatus = true }"></i>
+                <i v-if="model?.comment" class="fa-regular fa-comment-dots line-height-inherit"></i>
             </div>
+        </div>
+        <!-- 圖示狀態 -->
+        <div
+            class="flex [&>button]:w-40px [&>button]:h-40px [&>button]:p-0 [&>button]:flex [&>button]:items-center [&>button]:justify-center [&>button]:border-none [&>button]:rounded-full [&>button]:bg-transparent [&>button]:text-18px [&>button]:text-deep_slate_green [&>button]:cursor-pointer hover:[&>button]:bg-beige_mist">
+            <button type="button" :aria-label="lang.important" :title="lang.important" :aria-pressed="!!model?.isImportant"
+                @click="handelisImportant">
+                <img class="w-20px" :src="model?.isImportant ? starSolid : starRegular" alt="">
+            </button>
+            <button type="button" :aria-label="lang.edit" :title="lang.edit" :aria-expanded="!!model?.isEdit"
+                @click="turnIsEdit">
+                <solidPen v-if="model && model.isEdit" />
+                <solidPenEdit v-else />
+            </button>
+            <button type="button" class="hover:!text-danger" :aria-label="lang.delete" :title="lang.delete"
+                @click="() => { deleteWindow = true; deleteWindowStatus = true }">
+                <i class="fa-solid fa-trash"></i>
+            </button>
         </div>
     </div>
 
-
-    <div v-if="deleteWindow"
-        class="z-2 fixed top-0% left-0% w-100vw h-100vh bg-black/10 flex justify-center items-center">
-        <div class="bg-bg-1 rd-1 w-500px title">
-            <div class="h-140px flex justify-center items-center">
-                <div>
-                    {{ lang.isSureDelete }}
-                </div>
+    <div v-if="deleteWindow" class="z-2 fixed inset-0 bg-black/40 flex justify-center items-center">
+        <div class="w-[min(400px,92vw)] bg-white rounded" role="dialog" aria-modal="true" :aria-label="lang.isSureDelete">
+            <div class="px-4 py-10 text-center text-18px font-500">
+                {{ lang.isSureDelete }}
             </div>
             <PostItButton :onCancle="() => { deleteWindow = false; deleteWindowStatus = false }"
                 :onSave="() => { deleteWindow = false; deleteWindowStatus = false; emit('doDelete'); }"
@@ -111,15 +97,3 @@ const deleteWindow = ref(false)
         </div>
     </div>
 </template>
-<style>
-.post-hr::after {
-    content: "";
-    display: block;
-    position: absolute;
-    width: 100%;
-    top: 101%;
-    box-sizing: content-box;
-    border: solid var(--bg-2);
-    border-width: 3px 0 0 0;
-}
-</style>

@@ -8,9 +8,9 @@ import PostItButton from './PostItButton.vue'
 
 const setup = async (title: string) => {
   const wrapper = mount(AddPostIt, { global: { stubs: { VueDatePicker: true } } })
-  await wrapper.find('[tabindex="0"]').trigger('focus')
+  await wrapper.find('button').trigger('click')
   await wrapper.find('input[type=text]').setValue(title)
-  const [cancel, save] = wrapper.findComponent(PostItButton).findAll('.title')
+  const [cancel, save] = wrapper.findComponent(PostItButton).findAll('button')
   return { wrapper, cancel, save }
 }
 
