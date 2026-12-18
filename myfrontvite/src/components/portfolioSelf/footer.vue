@@ -11,7 +11,7 @@ const contacts = [
 </script>
 <template>
     <footer
-        class="w-full bg-beige_mist box-border px-2 py-2 md-px-4 md-py-0 md-min-h-44px flex flex-col-reverse md-flex-row items-center md-justify-between gap-1">
+        class="relative w-full bg-beige_mist box-border px-2 py-2 md-px-4 md-py-0 md-min-h-44px flex flex-col-reverse md-flex-row items-center md-justify-between gap-1">
         <div class="text-size-[12px] md-text-size-[16px]">© {{ year }} 黃凱群</div>
         <div class="flex w-full md-w-auto justify-around md-gap-5">
             <a v-for="contact in contacts" :key="contact.href" :href="contact.href"

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import ProjectCard from '@/components/portfolioSelf/ProjectCard.vue'
+import WaveBackground from '@/components/portfolioSelf/WaveBackground.vue'
 import bakeryImage from '@/components/icons/backeryDemo.png'
 import gameImage from '@/components/icons/game_logo_sh.png'
 import movieImage from '@/components/icons/omdbDemo.png'
@@ -82,7 +83,8 @@ const bakery = {
 }
 </script>
 <template>
-    <div class="w-full flex flex-col gap-10 justify-center bg-slate_green_pale">
+    <div class="w-full flex flex-col gap-10 justify-center bg-slate_green_pale isolate">
+        <WaveBackground />
         <div class="container accent-black flex flex-col items-center min-h-100dvh gap-4 md-gap-10 box-border">
             <div class="text-4xl md-text-6xl md-mb-5 font-bold">
                 作品介紹

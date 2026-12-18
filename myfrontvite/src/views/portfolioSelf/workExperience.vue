@@ -2,6 +2,7 @@
 import { ElImage } from 'element-plus'
 import ciscoImage from '@/components/icons/Cisco_CCST.png'
 import itsImage from '@/components/icons/information_technology_specialist.png'
+import WaveBackground from '@/components/portfolioSelf/WaveBackground.vue'
 
 const skills = [
     { name: 'React', text: 'React 18／19 + MUI + TypeScript 開發醫療系統後台與平板拍照介面；React Router、表單驗證、角色權限畫面。' },
@@ -94,7 +95,8 @@ const sections = [
 ]
 </script>
 <template>
-    <div class="w-full flex flex-col gap-10 justify-center bg-slate_green_pale">
+    <div class="w-full flex flex-col gap-10 justify-center bg-slate_green_pale isolate">
+        <WaveBackground />
         <div class="container flex flex-col items-center min-h-100dvh gap-8 sm-gap-12 box-border line-height-normal">
             <div class="text-4xl sm-text-6xl font-bold">
                 履歷
@@ -153,11 +155,6 @@ const sections = [
                     </div>
                 </div>
             </template>
-        </div>
-        <!-- 波浪特效 -->
-        <div class="w-full h-250px relative overflow-hidden bg-deep_slate_green mb--100px">
-            <div class="wave"></div>
-            <div class="wave_2"></div>
         </div>
     </div>
 </template>

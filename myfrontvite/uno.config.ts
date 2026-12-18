@@ -23,36 +23,6 @@ export default defineConfig({
     ],
     rules: [
         [
-            'wave', {
-                position: 'absolute',
-                width: '200vw',
-                height: '200vw',
-                'background-color': '#87929d',
-                opacity: '1',
-                top: '-85vw',
-                left: '50%',
-                'margin-left': '-100vw',
-                'margin-top': '-100vw',
-                'border-radius': '45%',
-                animation: 'wave-animation 15s infinite linear',
-            }
-        ],
-        [
-            'wave_2', {
-                position: 'absolute',
-                width: '200vw',
-                height: '200vw',
-                'background-color': '#34495E',
-                opacity: '.7',
-                top: '115vw',
-                left: '50%',
-                'margin-left': '-100vw',
-                'margin-top': '-100vw',
-                'border-radius': '45%',
-                animation: 'wave-animation-2 20s infinite linear',
-            }
-        ],
-        [
             'button_bg_slide_end', {
                 'background-position': 'left',
                 color: 'white',
@@ -74,29 +44,6 @@ export default defineConfig({
             }
         ],
     ],
-    preflights: [
-        {
-            getCSS: () => `
-        @keyframes wave-animation {
-         from {
-            transform: rotate(0deg);
-            }
-        to {
-            transform: rotate(360deg);
-            }
-        }
-        @keyframes wave-animation-2 {
-         from {
-            transform: rotate(360deg);
-            }
-            to {
-            transform: rotate(0deg);
-            }
-        }
-      `,
-        },
-    ],
-
     //自訂義綜合class
     shortcuts: {
         'container': 'max-w-1200px mx-auto px-2 sm-px-20px w-full box-border',
