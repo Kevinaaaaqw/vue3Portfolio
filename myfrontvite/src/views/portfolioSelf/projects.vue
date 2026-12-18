@@ -90,7 +90,7 @@ const bakery = {
                 作品介紹
             </div>
             <div class="md-text-xl text-center line-height-normal">
-                在這份作品集中，我展示了我在前端開發中使用的技能。每個作品的介紹中，將詳細說明其核心功能和技術細節，讓您更了解我在每個專案中的技術使用與挑戰解決過程。
+                四個前端作品，點「展開詳細說明」可以看功能與技術細節。
             </div>
             <ProjectCard v-bind="game" :image="gameImage" full-image href="https://60-seconds-reatomized.pages.dev/">
                 可查看所有物品、遊戲事件故事與 Steam 全成就攻略的免費網站。
