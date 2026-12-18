@@ -4,7 +4,7 @@ import WaveBackground from '@/components/portfolioSelf/WaveBackground.vue'
 import bakeryImage from '@/components/icons/backeryDemo.png'
 import gameImage from '@/components/icons/game_logo_sh.png'
 import movieImage from '@/components/icons/omdbDemo.webp'
-import toDoListImage from '@/components/icons/ToDoListDemo.png'
+import toDoListImage from '@/components/icons/ToDoListDemo.webp'
 
 const game = {
     title: '遊戲： 60 Seconds! Reatomized 全成就攻略',
