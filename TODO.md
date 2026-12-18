@@ -8,7 +8,6 @@
 - **UI1 元件展示頁已拿掉路由，程式仍保留**：2026-12-18 從 `myfrontvite/src/router/index.ts` 移除 `/Article/:page`（網站上未找到入口），`views/Article.vue` 沒刪。
 - **新增內部路由時，名稱要含 `home`、`toDoList` 或 `project3`**：`App.vue` 依路由名稱決定版面，都不含就整頁空白（404 頁與 `/Article` 曾因此空白）。
 - **後端需要 .NET 8 runtime**：`myback` 是 net8.0；2026-12-17 這台電腦只有 .NET 10 runtime，以 `DOTNET_ROLL_FORWARD=Major` 才能啟動。
-- **待辦附件的大小限制沒有作用**：`myfrontvite/src/components/toDolist/DetailDiv.vue` 的 `changeFile` 在檔案超過 200,000 bytes 時先清空，下一行又把檔案存回去（2026-12-18 線上以 300,000 bytes 實測仍保留）。修之前要先決定超過上限時怎麼提示。
 - **待辦交換順序可能寫入空值**：`toDoListStore.ts` 的 `changeItems` 在沒有先 `setDragIndex` 時會把 `undefined` 寫進清單（2026-12-18 直接呼叫實測）；畫面上由 `MyTasksView.vue` 的 `startChange` 擋住。
-- **前端單元測試涵蓋範圍**：在 `myfrontvite` 跑 `npx vitest run`。有測試的是舊分頁重整、待辦與電影收藏的 store、上傳時間文字、電影搜尋（API 與頁面）、電影類型翻譯；履歷頁、待辦清單元件、電影收藏頁沒有測試。Cypress 只有範本 `cypress/e2e/example.cy.ts`。
+- **前端單元測試涵蓋範圍**：在 `myfrontvite` 跑 `npx vitest run`。有測試的是舊分頁重整、待辦與電影收藏的 store、待辦附件、上傳時間文字、電影搜尋（API 與頁面）、電影類型翻譯；履歷頁、其他待辦清單元件、電影收藏頁沒有測試。Cypress 只有範本 `cypress/e2e/example.cy.ts`。
 - **部署後舊分頁換頁會自動重整一次**：程式有改動的部署會換掉 JS 檔名，部署前就開著的分頁會要到不存在的舊檔；2026-12-18 加上 `myfrontvite/src/router/reloadOnStaleChunk.ts` 處理。重整會清掉頁面上未保存的輸入；若重整後檔案仍載入失敗，該頁會是空白，60 秒內不再重試。

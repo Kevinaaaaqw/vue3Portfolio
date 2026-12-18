@@ -8,6 +8,7 @@ export const chinese = {
     days: '天',
     deadLine: '完成日',
     file: '檔案',
+    fileTooLarge: '檔案太大，上限為 200 KB',
     hour: '小時',
     inProgress: '進行中',
     isSureDelete: '確定刪除?',

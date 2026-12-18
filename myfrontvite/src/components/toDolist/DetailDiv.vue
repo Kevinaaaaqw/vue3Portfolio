@@ -4,6 +4,7 @@ import type { postIt } from './types/type';
 import { timeStore } from '@/stores/toDoList/timeStore'
 import { storeToRefs } from 'pinia'
 import { languageStore } from '@/stores/toDoList/languageStore'
+import { sendElNotification } from '@/commonFunction/elnotification'
 const { lang } = storeToRefs(languageStore())
 const { uploadedTime } = timeStore()
 
@@ -18,8 +19,13 @@ const fileTime = computed(() => {
 
 //檔案上傳
 const changeFile = (data: any) => {
-    if (data.target.files[0].size > 200000) { model.value && (model.value.file = { file: null, name: data.target.files[0].name, date: new Date() }) }
-    model.value && (model.value.file = { file: data.target.files[0], name: data.target.files[0].name, date: new Date() })
+    const file = data.target.files[0]
+    if (!file) return
+    if (file.size > 200000) {
+        sendElNotification('error', lang.value.fileTooLarge)
+        return
+    }
+    model.value && (model.value.file = { file, name: file.name, date: new Date() })
 }
 </script>
 <template>

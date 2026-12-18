@@ -8,6 +8,7 @@ export const english = {
     days: 'days',
     deadLine: 'DeadLine',
     file: 'File',
+    fileTooLarge: 'File is too large (max 200 KB)',
     hour: 'hour',
     inProgress: 'In Progress',
     isSureDelete: 'Are you sure you want to delete this?',
