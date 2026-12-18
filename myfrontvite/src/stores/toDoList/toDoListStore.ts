@@ -4,6 +4,12 @@ import { type postIt } from '@/components/toDolist/types/type'
 import { createSampleTasks } from './sampleTasks'
 
 
+//清單固定依重要、一般、已完成排序，只有同一類的任務放下後會留在放的位置
+export const isSameGroup = (a?: postIt, b?: postIt) => {
+    if (!a || !b) return false
+    return a.isImportant === b.isImportant && a.isDone === b.isDone
+}
+
 export const toDoListStore = defineStore('toDoList', () => {
     const toDoList = ref<postIt[]>(createSampleTasks()) //任務清單
 
@@ -84,7 +90,7 @@ export const toDoListStore = defineStore('toDoList', () => {
         const from = parseInt(dragIndex.value as string)
         const to = parseInt(index)
         // 任一邊不存在時交換會把 undefined 寫進清單，並存進 localStorage
-        if (!toDoList.value[from] || !toDoList.value[to]) return 0
+        if (!isSameGroup(toDoList.value[from], toDoList.value[to])) return 0
         dragItem.value = toDoList.value[to]
         toDoList.value[to] = toDoList.value[from]
         toDoList.value[from] = dragItem.value

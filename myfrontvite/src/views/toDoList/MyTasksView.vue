@@ -4,7 +4,7 @@ import EditPostIt from '@/components/toDolist/EditPostIt.vue'
 import LanguageSelect from '@/components/toDolist/LanguageSelect.vue'
 import TaskLength from '@/components/toDolist/TaskLength.vue'
 import type { postIt } from '@/components/toDolist/types/type'
-import { toDoListStore } from '@/stores/toDoList/toDoListStore'
+import { isSameGroup, toDoListStore } from '@/stores/toDoList/toDoListStore'
 import { storeToRefs } from 'pinia';
 import { onMounted, onUnmounted, ref } from 'vue';
 
@@ -20,15 +20,20 @@ const pageX = ref(0)
 const pageY = ref(0)
 const x = ref(0)
 const y = ref(0)
-const startChange = ref(false)
+const dragIndex = ref(0)
+const dropIndex = ref<number | null>(null)
 
 const dragStart = (event: any, index: number, data: postIt) => {
   event.preventDefault()
   if (!deleteWindowStatus.value) {
     toDoItems.setDragIndex(index.toString())
-    startChange.value = true
+    dragIndex.value = index
     target.value = document.getElementById(`${index}EDit`)
     target.value.style.zIndex = 1
+    // 被拖的卡片跟著滑鼠，不擋住下方卡片的 mouseenter 才知道目前拖到哪一張
+    target.value.style.pointerEvents = 'none'
+    // 半透明才看得到下方的位置提示
+    target.value.style.opacity = 0.6
     target.value.classList.add('tasksShadow')
     mouseXPos.value = event.clientX
     mouseYPos.value = event.clientY
@@ -61,18 +66,19 @@ const dragend = (event: Event, data?: postIt) => {
     target.value.style.left = '0px'
     target.value.style.top = '0px'
     target.value.style.zIndex = 0
+    target.value.style.pointerEvents = ''
+    target.value.style.opacity = ''
     target.value = null
     x.value = 0
     y.value = 0
-    setTimeout(() => { startChange.value = false }, 10)
+    if (dropIndex.value !== null) toDoItems.changeItems(dropIndex.value.toString())
+    dropIndex.value = null
   }
 }
 
-const changeItems = (e: Event, index: number) => {
-  if (!startChange.value) return 0
-  toDoItems.changeItems(index.toString())
-  startChange.value = false
-
+const setDropIndex = (index: number) => {
+  if (!target.value || index === dragIndex.value) return
+  if (isSameGroup(toDoList.value[dragIndex.value], toDoList.value[index])) dropIndex.value = index
 }
 
 onMounted(() => {
@@ -92,8 +98,8 @@ onUnmounted(() => {
     <div class="mt-2 mb-2">
       <div v-for=" (it, index) in toDoList" :key="it.id" :id="`${index}EDit`" draggable="true"
         @dragstart="(d) => { dragStart(d, index, it) }" @dragend="(d) => { dragend(d, it) }"
-        @mouseenter="(e) => { changeItems(e, index) }" class="pt-5px pb-5px relative">
-        <EditPostIt class="relative tasksShadow" :data="it" :index="index" />
+        @mouseenter="() => setDropIndex(index)" @mouseleave="() => { dropIndex = null }" class="pt-5px pb-5px relative">
+        <EditPostIt class="relative tasksShadow" :class="{ 'drop-target': dropIndex === index }" :data="it" :index="index" />
       </div>
 
     </div>

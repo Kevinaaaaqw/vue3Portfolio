@@ -3,7 +3,7 @@ import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { createApp } from 'vue'
 import type { postIt } from '@/components/toDolist/types/type'
-import { toDoListStore } from './toDoListStore'
+import { isSameGroup, toDoListStore } from './toDoListStore'
 
 const createTask = (title: string, data: Partial<postIt> = {}): postIt => ({
   title,
@@ -153,5 +153,31 @@ describe('toDoListStore', () => {
       { ...old[1], id: 2 }
     ])
     localStorage.removeItem('toDoList')
+  })
+
+  it('不同類的任務不會交換', () => {
+    const { store, titles } = setup(createTask('重要', { isImportant: true }), createTask('a'), createTask('b'))
+    store.setDragIndex('2')
+    store.changeItems('0')
+    expect(titles()).toEqual(['重要', 'a', 'b'])
+  })
+})
+
+describe('isSameGroup', () => {
+  const normal = createTask('a')
+  const important = createTask('b', { isImportant: true })
+  const done = createTask('c', { isDone: true })
+
+  it.each([
+    ['一般與一般', normal, createTask('d'), true],
+    ['重要與重要', important, { ...important }, true],
+    ['完成與完成', done, { ...done }, true],
+    ['一般與重要', normal, important, false],
+    ['一般與完成', normal, done, false],
+    ['重要與完成', important, done, false],
+    ['有一邊不存在', normal, undefined, false],
+    ['兩邊都不存在', undefined, undefined, false]
+  ])('%s', (_, a, b, expected) => {
+    expect(isSameGroup(a, b)).toBe(expected)
   })
 })
