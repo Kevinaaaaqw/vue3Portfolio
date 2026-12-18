@@ -161,3 +161,10 @@ const sections = [
         </div>
     </div>
 </template>
+<style>
+/* 放大證照時 Element Plus 會隱藏頁面捲軸，背景會跟著位移；保留捲軸的寬度，並塗成接近遮罩的深色 */
+html:has(.el-image-viewer__wrapper) {
+    scrollbar-gutter: stable;
+    background-color: #44494f;
+}
+</style>
