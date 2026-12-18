@@ -16,13 +16,13 @@ const router = createRouter({
     {
       path: '/WorkExperience',
       name: 'homePortfolioWorkExperience',
-      meta: { title: '履歷空間 - 工作與技能' },
+      meta: { title: '工作經歷｜黃凱群' },
       component: () => import('../views/portfolioSelf/workExperience.vue')
     },
     {
       path: '/projects',
       name: 'homeProjects',
-      meta: { title: '履歷空間 - 作品介紹' },
+      meta: { title: '作品集｜黃凱群' },
       component: () => import('../views/portfolioSelf/projects.vue')
     },
     {
@@ -32,6 +32,7 @@ const router = createRouter({
       name: "homeNotFound",
       component: NotFoundPage,
       meta: {
+        title: '找不到網頁｜黃凱群',
         requiresAuth: false
       }
     },
@@ -39,32 +40,32 @@ const router = createRouter({
     {
       path: '/project2/MyTasks',
       name: 'toDoListMyTasks',
-      meta: { title: '待辦事項 - 所有事項' },
+      meta: { title: '待辦清單：任務｜黃凱群' },
       component: () => import('../views/toDoList/MyTasksView.vue')
     },
     {
       path: '/project2/InProgress',
       name: 'toDoListInProgress',
-      meta: { title: '待辦事項 - 進行中' },
+      meta: { title: '待辦清單：進行中｜黃凱群' },
       component: () => import('../views/toDoList/InProgress.vue')
     },
     {
       path: '/project2/Completed',
       name: 'toDoListCompleted',
-      meta: { title: '待辦事項 - 已完成' },
+      meta: { title: '待辦清單：已完成｜黃凱群' },
       component: () => import('../views/toDoList/CompletedViews.vue')
     },
     // 作品集 --> 電影清單
     {
       path: '/project3/search',
       name: 'project3Search',
-      meta: { title: 'OMDb電影清單 - 搜尋' },
+      meta: { title: '電影搜尋｜黃凱群' },
       component: () => import('../views/project3MovieSearch/search.vue')
     },
     {
       path: '/project3/list',
       name: 'project3List',
-      meta: { title: 'OMDb電影清單 - 收藏清單' },
+      meta: { title: '電影收藏清單｜黃凱群' },
       component: () => import('../views/project3MovieSearch/movieList.vue')
     },
   ]
@@ -74,7 +75,7 @@ router.beforeEach((to) => legacyHashPath(to))
 
 router.beforeEach((to) => {
   const { title } = to.meta;
-  const defaultTitle = '履歷空間';
+  const defaultTitle = '黃凱群｜前端工程師作品集';
   // const defaultDescription = '';
 
   document.title = (title || defaultTitle) as string
