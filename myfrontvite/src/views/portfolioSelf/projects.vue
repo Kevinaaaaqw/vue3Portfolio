@@ -182,10 +182,10 @@ import { ElCollapse, ElCollapseItem } from 'element-plus'
                                                 sort( )功能，將有標記星號狀態資料排序到上層，已完成狀態排序到底層，其餘不變。
                                             </div>
                                         </li>
-                                        <li>拖曳功能，此處使用兩種方式：
+                                        <li>拖曳排序功能：
                                             <div>
-                                                引入套件(vuedraggable)後使用draggable元件，功能展示在進行中(In Progress)頁面。<br />
-                                                用drag事件處理拖曳效果，用mouseenter事件對調陣列資料後再呼叫排序功能。
+                                                最初用兩種方式實作：自己用 drag 與滑鼠事件處理，以及使用 vuedraggable 套件。<br />
+                                                自己寫的版本沒有處理手機觸控，放下後是互換，也和套件的插入不一致，因此統一改用套件，並加上長按拖曳與放置位置提示。
                                             </div>
                                         </li>
                                         <li>檔案上傳功能：
