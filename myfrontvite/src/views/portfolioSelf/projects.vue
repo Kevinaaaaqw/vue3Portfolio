@@ -5,6 +5,25 @@ import bakeryImage from '@/components/icons/backeryDemo.png'
 import gameImage from '@/components/icons/game_logo_sh.png'
 import movieImage from '@/components/icons/omdbDemo.webp'
 import toDoListImage from '@/components/icons/ToDoListDemo.webp'
+import overbearingImage from '@/components/icons/overbearingBeggarDemo.jpg'
+
+const overbearing = {
+    title: '附近即期優惠',
+    subtitle: '找附近超商門市與官方即期品優惠規則',
+    tags: ['React 19', 'TypeScript', 'Vite', 'Leaflet 地圖', 'Cloudflare Workers'],
+    highlights: ['五大超商＋全聯門市地圖，可依縣市行政區或定位查找', '7-11、全家標示優惠時段與倒數（可跨午夜）', '入口設計：不讀取業者 App 資料，引導到官方 App 查即時庫存'],
+    details: [
+        {
+            title: '功能實現',
+            items: [
+                { name: '門市地圖與清單', text: ['用 Leaflet 呈現五大超商與全聯門市，可篩選業者或只看「優惠中」，沒給定位時改選縣市和行政區。'] },
+                { name: '優惠時段與倒數', text: ['依各家官方公布的規則計算目前是否優惠中與剩餘時間，7-11 可跨午夜倒數並顯示目前折數。'] },
+                { name: '入口版設計', text: ['不讀取業者 App 的資料；真實庫存引導到官方 App，並用標示清楚的「示範模式」展示接上庫存後的樣子。'] },
+                { name: '資料來源與授權', text: ['門市資料來自 OpenStreetMap（ODbL），和程式碼、優惠規則分開存放並標示出處。'] }
+            ]
+        }
+    ]
+}
 
 const game = {
     title: '遊戲： 60 Seconds! Reatomized 全成就攻略',
@@ -90,8 +109,11 @@ const bakery = {
                 作品介紹
             </div>
             <div class="md-text-xl text-center line-height-normal">
-                四個前端作品，點「展開詳細說明」可以看功能與技術細節。
+                五個前端作品，點「展開詳細說明」可以看功能與技術細節。
             </div>
+            <ProjectCard v-bind="overbearing" :image="overbearingImage" href="https://overbearing-beggar.kevin-works.workers.dev">
+                查附近超商與全聯的即期品優惠規則與門市地圖。本站沒有即時庫存，實際庫存引導到官方 App。
+            </ProjectCard>
             <ProjectCard v-bind="game" :image="gameImage" full-image href="https://60-seconds-reatomized.pages.dev/">
                 可查看所有物品、遊戲事件故事與 Steam 全成就攻略的免費網站。
             </ProjectCard>
