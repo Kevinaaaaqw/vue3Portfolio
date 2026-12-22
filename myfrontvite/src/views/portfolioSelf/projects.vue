@@ -6,6 +6,36 @@ import gameImage from '@/components/icons/game_logo_sh.png'
 import movieImage from '@/components/icons/omdbDemo.webp'
 import toDoListImage from '@/components/icons/ToDoListDemo.webp'
 import overbearingImage from '@/components/icons/overbearingBeggarDemo.jpg'
+import taiwanStockImage from '@/components/icons/taiwanStockDemo.svg'
+
+const taiwanStock = {
+    title: '台股 AI 選股',
+    subtitle: '整合官方資料源的台股個股分析與排名系統',
+    tags: ['FastAPI', 'React', 'TypeScript', 'TWSE/TPEX 官方 API', 'Supabase', 'Render / Cloudflare'],
+    highlights: [
+        '五因子綜合評分（動能／成長／籌碼／趨勢／品質）自動排名選股',
+        '官方證交所／櫃買財報補 yfinance 缺漏欄位，避開限流、口徑一致',
+        '歷史 EPS 自存資料庫＋read-through 快取＋來源限流冷卻保護'
+    ],
+    details: [
+        {
+            title: '功能實現',
+            items: [
+                { name: '個股分析', text: ['K 線技術指標（RSI／MACD／KD／布林）、基本面、DCF 估值與交易計畫。'] },
+                { name: '批次掃描排名', text: ['一次掃描全市場，依五因子綜合評分排序並標示建議標的。'] },
+                { name: '資料來源策略', text: ['yfinance 為主，缺漏欄位改由證交所／櫃買官方 OpenData 補齊，維持口徑一致。'] },
+                { name: '歷史 EPS 快取', text: ['FinMind 歷史 EPS 存進 Supabase，查詢採 read-through（資料庫優先，缺漏才即時抓取回填），並對來源做限流與冷卻避免被封鎖。'] }
+            ]
+        },
+        {
+            title: '技術架構',
+            items: [
+                { name: '後端', text: ['FastAPI 分層架構（routers → services → data），無狀態設計，部署於 Render。'] },
+                { name: '前端', text: ['React + Vite，部署於 Cloudflare Workers。'] }
+            ]
+        }
+    ]
+}
 
 const overbearing = {
     title: '附近即期優惠',
@@ -109,8 +139,11 @@ const bakery = {
                 作品介紹
             </div>
             <div class="md-text-xl text-center line-height-normal">
-                五個前端作品，點「展開詳細說明」可以看功能與技術細節。
+                六個作品，點「展開詳細說明」可以看功能與技術細節。
             </div>
+            <ProjectCard v-bind="taiwanStock" :image="taiwanStockImage" href="https://taiwan-stock-frontend.kevin-works.workers.dev">
+                整合證交所、櫃買官方資料與 yfinance 的台股分析工具，提供個股評分、全市場排名與交易計畫。
+            </ProjectCard>
             <ProjectCard v-bind="overbearing" :image="overbearingImage" href="https://overbearing-beggar.kevin-works.workers.dev">
                 查附近超商與全聯的即期品優惠規則與門市地圖。本站沒有即時庫存，實際庫存引導到官方 App。
             </ProjectCard>
