@@ -22,7 +22,7 @@ const taiwanStock = {
             title: '功能實現',
             items: [
                 { name: '個股分析', text: ['K 線技術指標（RSI／MACD／KD／布林）、基本面、DCF 估值與交易計畫。'] },
-                { name: '批次掃描排名', text: ['一次掃描全市場，依五因子綜合評分排序並標示建議標的。'] },
+                { name: '批次掃描排名', text: ['批次掃描熱門股或指定清單（一次最多 50 檔），依五因子綜合評分排序並標示建議標的。'] },
                 { name: '資料來源策略', text: ['yfinance 為主，缺漏欄位改由證交所／櫃買官方 OpenData 補齊，維持口徑一致。'] },
                 { name: '歷史 EPS 快取', text: ['FinMind 歷史 EPS 存進 Supabase，查詢採 read-through（資料庫優先，缺漏才即時抓取回填），並對來源做限流與冷卻避免被封鎖。'] }
             ]
@@ -142,7 +142,7 @@ const bakery = {
                 六個作品，點「展開詳細說明」可以看功能與技術細節。
             </div>
             <ProjectCard v-bind="taiwanStock" :image="taiwanStockImage" href="https://taiwan-stock-frontend.kevin-works.workers.dev">
-                整合證交所、櫃買官方資料與 yfinance 的台股分析工具，提供個股評分、全市場排名與交易計畫。
+                整合證交所、櫃買官方資料與 yfinance 的台股分析工具，提供個股評分、批次掃描排名與交易計畫。
             </ProjectCard>
             <ProjectCard v-bind="overbearing" :image="overbearingImage" href="https://overbearing-beggar.kevin-works.workers.dev">
                 查附近超商與全聯的即期品優惠規則與門市地圖。本站沒有即時庫存，實際庫存引導到官方 App。
